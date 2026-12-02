@@ -1,59 +1,47 @@
 import { Button, Icon, TextArea, WellContainer } from '@cfpb/design-system-react'
+import { sanitizeAccountString } from '@src/pages/Account/AccountSearchPage/utils/sanitizeAccountString'
 import { useNavigate } from '@tanstack/react-router'
-import DOMPurify from 'dompurify'
 import { useRef, type ReactElement } from 'react'
 import './AccountSearchBar.scss'
 interface AccountSearchBarProperties {
-  initialValue?: string | null
+  accountIds?: string[] | null
   eventId: string | number
 }
 
-export const sanitizeAccountIdInput = (inputString: string | undefined): string => {
-  if (inputString === undefined) return ''
-  // Sanitize / strip all html tags from string
-  return DOMPurify.sanitize(inputString, { ALLOWED_TAGS: [] })
-}
-
 export default function AccountSearchBar({
-  initialValue = '',
+  accountIds = [],
   eventId
 }: AccountSearchBarProperties): ReactElement {
   const inputReference = useRef<HTMLTextAreaElement>(null)
+  const initialValue = accountIds?.length ? accountIds.join(', ') : ''
 
   const navigate = useNavigate()
 
   const submitSearch = () => {
-    // Get the value from the search input
-    const searchString = inputReference.current?.value
+    if (!inputReference.current) return
 
-    // Verify that the search value has changed
-    if (searchString === initialValue) return
+    // Get the value from the search input
+    const searchString = inputReference.current.value
 
     // Sanitize the search string
-    const sanitizedSearchString = sanitizeAccountIdInput(searchString).replaceAll(
-      ' ',
-      ''
-    )
-    if (sanitizedSearchString === initialValue) {
-      if (inputReference.current) inputReference.current.value = ''
-    } else {
-      const accountIds = [
-        ...new Set(sanitizedSearchString.split(',').filter(item => item !== ''))
-      ]
-      // Navigate to account search page with account ids in querystring
-      void navigate({
-        resetScroll: false,
-        to: '/events/$eventId/accounts',
-        params: { eventId: String(eventId) },
-        search: () => {
-          return accountIds.length === 0
-            ? {}
-            : {
-                cons_acct_num: accountIds
-              }
-        }
-      })
-    }
+    const sanitizedSearchString = sanitizeAccountString(searchString)
+
+    // Break string into individual account numbers
+    const accountIds = [...new Set(sanitizedSearchString.split(','))]
+
+    // Navigate to account search page with account ids in querystring
+    void navigate({
+      resetScroll: false,
+      to: '/events/$eventId/accounts',
+      params: { eventId: String(eventId) },
+      search: () => {
+        return accountIds.length === 0
+          ? {}
+          : {
+              cons_acct_num: accountIds
+            }
+      }
+    })
   }
 
   const handleReset = (event: React.BaseSyntheticEvent) => {

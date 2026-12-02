@@ -8,7 +8,7 @@ import { useAccounts } from '@src/queries/accountSearch'
 import { type ReactElement } from 'react'
 
 interface AccountSearchProperties {
-  accountIds: (string | number)[]
+  accountIds: string[]
   eventId: string | number
 }
 
@@ -41,8 +41,16 @@ export default function AccountSearchResults({
     }, //tooltipField: 'cons_acct_num'
     { field: 'port_type', headerName: 'Portfolio type' },
     { field: 'acct_type', headerName: 'Account type' }, //tooltipField: 'acct_type'
-    { field: 'total_records', headerName: 'Number of records', type: 'formattedNumberRight'},
-    { field: 'total_hits', headerName: 'Total number of hits', type: 'formattedNumberRight'}
+    {
+      field: 'total_records',
+      headerName: 'Number of records',
+      type: 'formattedNumberRight'
+    },
+    {
+      field: 'total_hits',
+      headerName: 'Total number of hits',
+      type: 'formattedNumberRight'
+    }
   ]
 
   // Check if any searched-for accounts are missing from the data
@@ -53,7 +61,7 @@ export default function AccountSearchResults({
   if (data) {
     foundAccounts = new Set(data.map(acct => acct.cons_acct_num))
     for (const acct of accountIds) {
-      if (!foundAccounts.has(String(acct))) {
+      if (!foundAccounts.has(acct)) {
         notFoundAccounts.add(acct)
       }
     }
