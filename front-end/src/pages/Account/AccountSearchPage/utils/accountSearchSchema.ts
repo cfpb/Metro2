@@ -24,15 +24,13 @@ sanitizing them and converting them to arrays if needed.
 export const accountSearchSchema = z.object({
   cons_acct_num: z.preprocess(
     // convert numbers to strings
-    val => (typeof val === 'number' ? String(val) : val),
+    val => {
+      if (typeof val === 'number') return [String(val)]
+      return typeof val === 'string' ? [val] : val
+    },
     z
-      .union([
-        // sanitize values, convert to array if needed, and prune empty strings
-        z.string().transform(val => [sanitizeAccountString(val)].filter(Boolean)),
-        z
-          .array(z.string().transform(val => sanitizeAccountString(val)))
-          .transform(val => val.filter(Boolean))
-      ])
+      .array(z.string().transform(val => sanitizeAccountString(val)))
+      .transform(val => val.filter(Boolean))
       .optional()
       .catch(undefined)
   )
