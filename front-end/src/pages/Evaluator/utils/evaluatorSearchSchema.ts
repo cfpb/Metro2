@@ -8,8 +8,8 @@ import sortValidator from './sortValidator'
 export const evaluatorSchema = z.object({
   // ui params
   view: z.enum(['all', 'sample']).catch('sample').default('sample'),
-  page: z.number().gt(0).int().catch(1).default(1),
-  page_size: z.number().gt(0).catch(ITEMS_PER_PAGE).default(ITEMS_PER_PAGE),
+  page: z.coerce.number().gt(0).int().catch(1).default(1),
+  page_size: z.coerce.number().gt(0).catch(ITEMS_PER_PAGE).default(ITEMS_PER_PAGE),
   sort: sortValidator,
 
   // filter params

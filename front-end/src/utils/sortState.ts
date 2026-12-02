@@ -51,8 +51,7 @@ into a single string with commas separating the array values.
 Loading a page with a sort parameter in the URL
 
 When the router loads a page with a sort param in the querystring, it
-uses the `customParser` function to convert the sort param into an array
-if it contains commas.
+converts the sort param into an array if it contains commas.
 
 Validation should be configured on routes where a sort param is expected
 using the `validateSortQueryParams` function to screen out any values
@@ -132,7 +131,7 @@ export const generateSortArrayFromColumnState = (
   columnStateArray?: ColumnState[]
 ): string[] | undefined => {
   if (!columnStateArray) {
-    return;
+    return
   }
 
   // Filter non-sorted columns out,
@@ -148,8 +147,7 @@ export const generateSortArrayFromColumnState = (
 /**
 validateSortQueryParams
 
-Validates sort query params that have been parsed from
-querystring using the `customParser` function.
+Validates sort query params that have been parsed from querystring.
 
 A valid multisort querystring param would contain one or more
 valid field names, prefixed by '-' for descending sort:

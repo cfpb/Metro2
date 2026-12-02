@@ -4,14 +4,10 @@ import Loader from '@src/components/Loader/Loader'
 import WarningModal from '@src/components/Modal/WarningModal'
 import { useUIStore } from '@src/store'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import {
-  RouterProvider,
-  createRouter,
-  parseSearchWith
-} from '@tanstack/react-router'
+import { RouterProvider, createRouter } from '@tanstack/react-router'
+import queryString from 'query-string'
 import type { ReactElement } from 'react'
 
-import customParser from '@src/utils/customParser'
 import { stringifySearchParams } from '@src/utils/customStringify'
 import './App.scss'
 import routeTree from './router'
@@ -37,7 +33,8 @@ const router = createRouter({
   defaultPendingComponent: Loader,
   defaultErrorComponent: ErrorComponent,
   stringifySearch: stringifySearchParams,
-  parseSearch: parseSearchWith(customParser),
+  parseSearch: (search: string) =>
+    queryString.parse(search, { arrayFormat: 'comma' }),
   getScrollRestorationKey: location => location.pathname,
   defaultNotFoundComponent: NotFoundMessage
 })
