@@ -1,5 +1,5 @@
 import { Button, Icon, TextArea, WellContainer } from '@cfpb/design-system-react'
-import { sanitizeAccountString } from '@src/pages/Account/AccountSearchPage/utils/sanitizeAccountString'
+import { getSanitizedArrayFromString } from '@src/utils/getSanitizedArrayFromString'
 import { useNavigate } from '@tanstack/react-router'
 import { useRef, type ReactElement } from 'react'
 import './AccountSearchBar.scss'
@@ -24,10 +24,7 @@ export default function AccountSearchBar({
     const searchString = inputReference.current.value
 
     // Sanitize the search string
-    const sanitizedSearchString = sanitizeAccountString(searchString)
-
-    // Break string into individual account numbers
-    const accountIds = [...new Set(sanitizedSearchString.split(','))]
+    const accountIds = getSanitizedArrayFromString(searchString)
 
     // Navigate to account search page with account ids in querystring
     void navigate({

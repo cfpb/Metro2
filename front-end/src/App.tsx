@@ -33,8 +33,7 @@ const router = createRouter({
   defaultPendingComponent: Loader,
   defaultErrorComponent: ErrorComponent,
   stringifySearch: stringifySearchParams,
-  parseSearch: (search: string) =>
-    queryString.parse(search, { arrayFormat: 'comma' }),
+  parseSearch: (search: string) => queryString.parse(search),
   getScrollRestorationKey: location => location.pathname,
   defaultNotFoundComponent: NotFoundMessage
 })

@@ -1,5 +1,5 @@
 /* eslint-disable unicorn/max-nested-calls */
-import { sanitizeAccountString } from '@src/pages/Account/AccountSearchPage/utils/sanitizeAccountString'
+import { getSanitizedArrayFromString } from '@src/utils/getSanitizedArrayFromString'
 import { z } from 'zod'
 
 /**
@@ -15,13 +15,8 @@ and ensure that they are formatted as arrays for consistency.
 */
 export const accountSearchSchema = z.object({
   cons_acct_num: z.preprocess(
-    val => {
-      return typeof val === 'string' ? [val] : val
-    },
-    z
-      .array(z.string().transform(val => sanitizeAccountString(val)))
-      .transform(val => val.filter(Boolean))
-      .optional()
+    val => (typeof val === 'string' ? getSanitizedArrayFromString(val) : val),
+    z.array(z.string()).optional()
   )
 })
 

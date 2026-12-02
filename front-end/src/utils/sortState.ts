@@ -172,17 +172,18 @@ or undefined.
 
 */
 export const validateSortQueryParams = (
-  sortQueryStringVal: unknown,
+  sortQueryStringVal: string | undefined,
   validKeys: (number | string)[]
 ): string[] | undefined => {
-  const validValues = []
-  const arr = Array.isArray(sortQueryStringVal)
-    ? sortQueryStringVal
-    : [sortQueryStringVal]
-  for (const item of arr) {
-    const trimmed = String(item).trim()
-    const value = trimmed.startsWith('-') ? trimmed.slice(1) : trimmed
-    if (validKeys.includes(value)) validValues.push(trimmed)
+  if (typeof sortQueryStringVal === 'string') {
+    const validValues = []
+    const arr = sortQueryStringVal.split(',').filter(Boolean)
+    for (const item of arr) {
+      const trimmed = item.trim()
+      const value = trimmed.startsWith('-') ? trimmed.slice(1) : trimmed
+      if (validKeys.includes(value)) validValues.push(trimmed)
+    }
+    return validValues.length > 0 ? validValues : undefined
   }
-  return validValues.length > 0 ? validValues : undefined
+  return sortQueryStringVal
 }
