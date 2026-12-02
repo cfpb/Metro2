@@ -172,9 +172,9 @@ or undefined.
 
 */
 export const validateSortQueryParams = (
-  sortQueryStringVal: string | undefined,
+  sortQueryStringVal: unknown,
   validKeys: (number | string)[]
-): string[] | undefined => {
+): unknown => {
   if (typeof sortQueryStringVal === 'string') {
     const validValues = []
     const arr = sortQueryStringVal.split(',').filter(Boolean)

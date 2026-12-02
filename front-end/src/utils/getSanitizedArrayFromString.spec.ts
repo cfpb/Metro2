@@ -1,6 +1,6 @@
 import { getSanitizedArrayFromString } from '@src/utils/getSanitizedArrayFromString'
 
-describe('sanitize account string', () => {
+describe('sanitize string and convert to array', () => {
   it('should remove html from a string', () => {
     const sanitized = getSanitizedArrayFromString('<p>1234</p>')
     expect(sanitized).toEqual(['1234'])
