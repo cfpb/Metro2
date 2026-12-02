@@ -50,12 +50,12 @@ into a single string with commas separating the array values.
 
 Loading a page with a sort parameter in the URL
 
-When the router loads a page with a sort param in the querystring, it
-converts the sort param into an array if it contains commas.
+When the router loads a page with a sort param in the querystring,
+the sort param is converted to an array during the validation process.
 
-Validation should be configured on routes where a sort param is expected
-using the `validateSortQueryParams` function to screen out any values
-from the sort array that aren't in a whitelist of field names.
+Validation needs to be configured on routes where a sort param is expected
+using the `validateSortQueryParams` function to implement array conversion
+and screen out any values that aren't in a whitelist of field names.
 
 The table component uses the router's `useSearch` hook to get the validated sort array,
 converts it to a column state object with `generateColumnStateFromSortArray`,
@@ -162,9 +162,10 @@ or an array of valid field names, with or without a '-' prefix:
 'field_one' OR
 ['field_one', '-field_two']
 
-This function takes whatever sort value was parsed from the querystring
-and a list of valid fields, filters out anything that is not in the valid
-field list, and returns either an array of valid sortable field names
+This function takes the sort value that was parsed from the querystring
+and a list of valid fields. If the value is a string, it converts the
+value to an array, filters out empty items and items that don't appear
+in valid value list, and returns either arry of valid sortable field names
 or undefined.
 
 @param {unknown} sortQueryStringVal - An unknown value
