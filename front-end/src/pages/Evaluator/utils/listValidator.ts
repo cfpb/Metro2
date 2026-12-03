@@ -1,22 +1,23 @@
 import { M2_FIELD_LOOKUPS } from '@src/constants/annotationLookups'
 import { z } from 'zod'
 
-export const validateFieldValues = (
-  val: unknown,
-  field: keyof typeof M2_FIELD_LOOKUPS
-): string[] => {
-  const arr = Array.isArray(val) ? val : [val]
-  const lookup = M2_FIELD_LOOKUPS[field]
+/**
 
-  return arr
-    .filter(item => item in lookup || Number(item) in lookup || item === 'blank')
-    .map(String)
-}
+Validates a list of one or more values for an M2 field from query string.
 
-export const listValueValidator = (
-  field: keyof typeof M2_FIELD_LOOKUPS
-): z.ZodOptional<z.ZodPipe<z.ZodAny, z.ZodTransform<string[], unknown>>> =>
-  z
-    .any()
-    .transform(val => validateFieldValues(val, field))
-    .optional()
+If the query string value is a string, converts it to an array and 
+filters out items that are not in a lookup of  valid values for this M2 field.
+
+Returns either filtered array or undefined.
+
+*/
+export const listValueValidator = (field: keyof typeof M2_FIELD_LOOKUPS) =>
+  z.preprocess(
+    val =>
+      typeof val === 'string'
+        ? val
+            .split(',')
+            .filter(item => item in M2_FIELD_LOOKUPS[field] || item === 'blank')
+        : val,
+    z.array(z.string()).optional().catch(undefined)
+  )

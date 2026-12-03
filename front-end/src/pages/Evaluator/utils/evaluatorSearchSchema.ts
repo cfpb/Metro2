@@ -1,5 +1,6 @@
 import { ITEMS_PER_PAGE } from '@src/constants/settings'
 import { listValueValidator } from '@src/pages/Evaluator/utils/listValidator'
+import { isNumeric } from '@src/utils/formatNumbers'
 import { z } from 'zod'
 import BooleanStringValidator from './booleanValidator'
 import minMaxValidator from './minMaxValidator'
@@ -8,8 +9,14 @@ import sortValidator from './sortValidator'
 export const evaluatorSchema = z.object({
   // ui params
   view: z.enum(['all', 'sample']).catch('sample').default('sample'),
-  page: z.number().gt(0).int().catch(1).default(1),
-  page_size: z.number().gt(0).catch(ITEMS_PER_PAGE).default(ITEMS_PER_PAGE),
+  page: z.preprocess(
+    val => (isNumeric(val) ? Number(val) : undefined),
+    z.number().gt(0).int().catch(1).default(1)
+  ),
+  page_size: z.preprocess(
+    val => (isNumeric(val) ? Number(val) : undefined),
+    z.number().gt(0).int().catch(ITEMS_PER_PAGE).default(ITEMS_PER_PAGE)
+  ),
   sort: sortValidator,
 
   // filter params

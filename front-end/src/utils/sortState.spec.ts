@@ -126,31 +126,31 @@ describe('generateSortArrayFromColumnState', () => {
 
 describe('validateSortQueryParams', () => {
   it('returns undefined when no valid values', () => {
-    const sort = ['age']
+    const sort = 'age'
     const validValues = ['name', 'address']
     expect(validateSortQueryParams(sort, validValues)).toEqual(undefined)
   })
 
   it('removes invalid and returns valid values', () => {
-    const sort = ['name', 'age', 'height']
+    const sort = 'name,age,height'
     const validValues = ['name', 'address']
     expect(validateSortQueryParams(sort, validValues)).toEqual(['name'])
   })
 
   it('removes invalid and returns valid values', () => {
-    const sort = ['name', 'address', 'age', 'height']
+    const sort = 'name,address,age,height'
     const validValues = ['name', 'address']
     expect(validateSortQueryParams(sort, validValues)).toEqual(['name', 'address'])
   })
 
   it('trims and returns valid values', () => {
-    const sort = ['  name', ' address  ']
+    const sort = '  name, address  '
     const validValues = ['name', 'address']
     expect(validateSortQueryParams(sort, validValues)).toEqual(['name', 'address'])
   })
 
   it('matches valid values when they have descending prefix', () => {
-    const sort = ['-name', 'address', 'age', 'height']
+    const sort = '-name,address,age,height'
     const validValues = ['name', 'address']
     expect(validateSortQueryParams(sort, validValues)).toEqual(['-name', 'address'])
   })
