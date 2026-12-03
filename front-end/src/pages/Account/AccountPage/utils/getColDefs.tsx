@@ -25,7 +25,12 @@ export const getColDefs = (
   const colDefProps = {
     ...COL_DEF_CONSTANTS,
     inconsistencies: getInconsistenciesColDef(inconsistencies),
-    activity_date: { pinned: 'left', type: 'formattedDate', minWidth: 160 }
+    activity_date: {
+      pinned: 'left',
+      type: 'formattedDate',
+      minWidth: 160,
+      sortable: true
+    }
   }
   return generateColumnDefinitions(fields, colDefProps)
 }

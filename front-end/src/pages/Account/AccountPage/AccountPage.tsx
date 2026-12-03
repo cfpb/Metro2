@@ -51,6 +51,7 @@ export default function AccountPage(): ReactElement {
           rows={rows}
           columnDefinitions={colDefs}
           defaultSort={['activity_date']}
+          columnProps={{ sortable: false }}
         />
       </div>
     </>

@@ -1,7 +1,6 @@
 import { getInputByLabel, Metro2Modal } from '@cypress/helpers/modalHelpers'
 import { stripHtmlTags } from '@cypress/helpers/utils'
 import { PII_COOKIE_NAME } from '@src/constants/settings'
-import { accountTableFields } from '@src/pages/Account/AccountPage/utils/accountTableFields'
 
 import accountData from '@cypress/fixtures/account_1.json'
 import { Metro2Page } from '@cypress/helpers/pageHelper'
@@ -193,13 +192,12 @@ describe('Account data download', () => {
 /**
 Table sorting
 
-1. When account page is loaded without a sort param in the URL,
-     URL & table sort should be updated to reflect default sort (activity_date ascending)
-2. Clicking another column's sort indicator three times should update sort state,
-     cycling through ascending sort, descending sort, and then sort removal / return to default sort
-3. Clicking one column's sort indicator and then shift-clicking the sort indicator in an
-     additional column should update row order and URL to include the additional sort param
-4. Navigating to page with sort state in URL should apply that state
+1. Only activity_date field is sortable in the account view table.
+   When account page is loaded without a sort param in the URL,
+   URL & table sort should be updated to reflect default sort (activity_date ascending)
+2. Sorting the activity_date column should change order.
+3. Navigating to page with non-default sort state in URL should apply that state
+4. Invalid sort params are corrected to default
 
 
 Excerpt of fields for the four records in the account data fixture
@@ -247,7 +245,6 @@ describe('Account page sorting', () => {
     // The activity date column should show the sort ascending icon,
     // and all other columns should show the unsorted icon
     table.shouldShowSortIcon('activity_date', 'ascending')
-    table.otherColumnsShouldBeUnsorted('activity_date')
 
     // The data in the table should be sorted by activity_date ascending
     table.verifyColumnContent('activity_date', [
@@ -259,115 +256,33 @@ describe('Account page sorting', () => {
     table.verifyColumnContent('current_bal', [300, 1000, 500, 1000])
   })
 
-  it('Should update sort state when a column sort button is clicked repeatedly', () => {
+  it('Should allow reverse sorting on activity date column', () => {
     // URL and table show sorting by default column activity_date
     // when page is loaded without sort param
     cy.location('search').should('include', 'sort=activity_date')
     table.shouldShowSortIcon('activity_date', 'ascending')
-    table.otherColumnsShouldBeUnsorted('activity_date')
     table.verifyColumnContent('activity_date', [
       '2018-07-30',
       '2018-08-30',
       '2018-09-30',
       '2018-010-30'
     ])
-    table.verifyColumnContent('current_bal', [300, 1000, 500, 1000])
 
-    // Click the sort icon in the current balance column
-    table.clickSortButton('current_bal')
+    // Click the activity date sort icon
+    table.clickSortButton('activity_date')
 
-    // Table and URL should be updated to show sorting by current balance
-    cy.location('search').should('include', 'sort=current_bal')
-    table.shouldShowSortIcon('current_bal', 'ascending')
-    table.shouldShowUnsortedIcon('activity_date')
-    table.verifyColumnContent('current_bal', [300, 500, 1000, 1000])
+    // Table and URL should be updated to show reverse sorting by activity date
+    cy.location('search').should('include', 'sort=-activity_date')
     table.verifyColumnContent('activity_date', [
-      '2018-07-30',
-      '2018-09-30',
-      '2018-08-30',
-      '2018-10-30'
-    ])
-
-    // Click the current balance sort button again to sort descending
-    table.clickSortButton('current_bal')
-
-    // Table and URL should be updated to show sorting by current balance
-    cy.location('search').should('include', 'sort=-current_bal')
-    table.shouldShowSortIcon('current_bal', 'descending')
-    table.shouldShowUnsortedIcon('activity_date')
-    table.verifyColumnContent('current_bal', [1000, 1000, 500, 300])
-    table.verifyColumnContent('activity_date', [
-      '2018-08-30',
       '2018-10-30',
       '2018-09-30',
+      '2018-08-30',
       '2018-07-30'
     ])
-
-    // Clicking the current balance sort button a third time removes
-    // the current balance sorting and restores default sort
-    table.clickSortButton('current_bal')
-
-    cy.location('search').should('include', 'sort=activity_date')
-    table.shouldShowSortIcon('activity_date', 'ascending')
-    table.shouldShowUnsortedIcon('current_bal')
-    table.verifyColumnContent('activity_date', [
-      '2018-07-30',
-      '2018-08-30',
-      '2018-09-30',
-      '2018-010-30'
-    ])
-    table.verifyColumnContent('current_bal', [300, 1000, 500, 1000])
   })
 
-  it('Should multisort', () => {
-    // URL and table show sorting by default column activity_date
-    cy.location('search').should('include', 'sort=activity_date')
-    table.shouldShowSortIcon('activity_date', 'ascending')
-    table.otherColumnsShouldBeUnsorted('activity_date')
-    table.verifyColumnContent('activity_date', [
-      '2018-07-30',
-      '2018-08-30',
-      '2018-09-30',
-      '2018-010-30'
-    ])
-    table.verifyColumnContent('current_bal', [300, 1000, 500, 1000])
-
-    // Click the sort icon in the current balance column
-    table.clickSortButton('current_bal')
-
-    // Table and URL should be updated to show sorting by current balance
-    cy.location('search').should('include', 'sort=current_bal')
-    table.shouldShowSortIcon('current_bal', 'ascending')
-    table.shouldShowUnsortedIcon('activity_date')
-    table.verifyColumnContent('current_bal', [300, 500, 1000, 1000])
-    table.verifyColumnContent('activity_date', [
-      '2018-07-30',
-      '2018-09-30',
-      '2018-08-30',
-      '2018-10-30'
-    ])
-
-    // Shift-click the actual payment amount sort button with
-    table.clickSortButtonWithShift('actual_pmt_amt')
-
-    // Table and URL should be updated to show sorting by both
-    // current balance and actual payment amount
-    cy.location('search').should('include', 'sort=current_bal,actual_pmt_amt')
-
-    table.shouldShowUnsortedIcon('activity_date')
-    table.shouldShowSortIcon('current_bal', 'ascending')
-    table.shouldShowSortOrder('current_bal', 1)
-    table.shouldShowSortIcon('actual_pmt_amt', 'ascending')
-    table.shouldShowSortOrder('actual_pmt_amt', 2)
-
-    table.verifyColumnContent('current_bal', [300, 500, 1000, 1000])
-    table.verifyColumnContent('actual_pmt_amt', [50, 50, 50, 100])
-    table.verifyColumnContent('activity_date', [
-      '2018-07-30',
-      '2018-09-30',
-      '2018-10-30',
-      '2018-08-30'
-    ])
+  it('Should not allow sorting in UI by other columns', () => {
+    table.otherColumnsShouldNotBeSortable('activity_date')
   })
 })
 
@@ -379,20 +294,17 @@ describe('Sorting is applied from query params', () => {
     cy.intercept('GET', 'api/events/1/account/11111/', {
       fixture: 'account_1'
     }).as('getAccount')
-    cy.visit(`/events/1/accounts/11111/?sort=current_bal`)
+    cy.visit(`/events/1/accounts/11111/?sort=-activity_date`)
     cy.wait(['@getEvent', '@getAccount'])
 
-    // only current_bal column shows sorted icon
-    table.shouldShowSortIcon('current_bal', 'ascending')
-    table.otherColumnsShouldBeUnsorted('current_bal')
+    // only activty_date column shows sorted icon
+    table.shouldShowSortIcon('activity_date', 'descending')
 
-    // current_bal column data is sorted ascending, and other columns are unsorted
-    table.verifyColumnContent('current_bal', [300, 500, 1000, 1000])
     table.verifyColumnContent('activity_date', [
-      '2018-07-30',
+      '2018-10-30',
       '2018-09-30',
       '2018-08-30',
-      '2018-10-30'
+      '2018-07-30'
     ])
   })
 })
@@ -407,29 +319,8 @@ describe('Querystring validation', () => {
     }).as('getAccount')
   })
 
-  describe('Should accept valid sort params', () => {
-    // It takes a while to check all the fields, so
-    // get a few random values to check from account table fields.
-    const validFields = accountTableFields
-      .toSorted(() => 0.5 - Math.random())
-      .slice(0, 5)
-    for (const field of validFields) {
-      it(`Should accept "${field}" as sort param`, () => {
-        cy.visit(`/events/1/accounts/111111/?sort=${field}`)
-        cy.wait(['@getEvent', '@getAccount'])
-        cy.location('search').should('include', `sort=${field}`)
-        table.shouldShowSortIcon(field, 'ascending')
-
-        cy.visit(`/events/1/accounts/111111/?sort=-${field}`)
-        cy.wait(['@getEvent', '@getAccount'])
-        cy.location('search').should('include', `sort=-${field}`)
-        table.shouldShowSortIcon(field, 'descending')
-      })
-    }
-  })
-
   describe('Should replace invalid sort params', () => {
-    const invalidValues = ['', 'random_value']
+    const invalidValues = ['', 'random_value', 'current_bal', 'acct_stat']
     for (const val of invalidValues) {
       it(`Should replace invalid sort param "${val}" with default`, () => {
         cy.visit(`/events/1/accounts/111111/?sort=${val}`)
