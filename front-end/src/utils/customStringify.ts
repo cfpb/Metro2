@@ -23,7 +23,7 @@ export function customStringify(
   if (typeof value === 'string') return value.trim()
   if (typeof value === 'number') return String(value)
   if (Array.isArray(value)) return value.join(',')
-  return value && typeof value === 'object' ? JSON.stringify(value) : '';
+  return value && typeof value === 'object' ? JSON.stringify(value) : ''
 }
 
 /**

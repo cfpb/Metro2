@@ -1,11 +1,10 @@
 import { Checkbox } from '@cfpb/design-system-react'
 import { FILTER_VALUES } from '@src/constants/annotationLookups'
+import Count from '@src/pages/Evaluator/filters/components/Checkbox/Count'
 import { annotateM2FieldValue } from '@src/utils/annotations'
-import { formatNumber } from '@src/utils/formatNumbers'
 import getHeaderName from '@src/utils/getHeaderName'
 import { useNavigate } from '@tanstack/react-router'
 import type { ReactElement } from 'react'
-
 interface CheckboxFieldFilterProperties {
   // an M2 field with predetermined list of values
   field: keyof typeof FILTER_VALUES
@@ -13,10 +12,7 @@ interface CheckboxFieldFilterProperties {
   item: (typeof FILTER_VALUES)[keyof typeof FILTER_VALUES]
   // the total number of times this value appears in all the data
   count?: number
-  // the number of times this value appears in the data with
-  // the currently applied filters
-  filteredCount?: number
-  // whether this value is one of the currently applied filters
+  // values that are selected
   selected?: (typeof FILTER_VALUES)[keyof typeof FILTER_VALUES][]
   // whether to add right padding to line up the count with
   // the counts in adjacent accordion headers
@@ -27,7 +23,6 @@ interface CheckboxFieldFilterProperties {
 export default function CheckboxFilterItem({
   field,
   count = 0,
-  filteredCount = 0,
   item,
   selected = [],
   padRight = false,
@@ -36,22 +31,12 @@ export default function CheckboxFilterItem({
   const navigate = useNavigate()
   const itemName = item
 
-  const annotated =
+  // const annotated =
+
+  const label =
     itemName === 'blank'
       ? `Blank (no ${getHeaderName(field).toLowerCase()})`
       : annotateM2FieldValue(field, itemName)
-
-  const label =
-    filteredCount > 0 ? (
-      <div className='label-with-count'>
-        <span>{annotated}</span>
-        <span className={`count ${padRight ? 'count--pad-right' : ''}`}>
-          {filteredCount ? formatNumber(filteredCount) : '0'}
-        </span>
-      </div>
-    ) : (
-      <span>{annotated}</span>
-    )
 
   const onChange = (event: React.ChangeEvent<HTMLInputElement>): void => {
     const { checked } = event.currentTarget
@@ -76,14 +61,19 @@ export default function CheckboxFilterItem({
       }
     })
   }
+  const disabled = showCounts && count === 0
+  const containerClass = ['checkbox-row', 'nested']
+  if (!disabled) containerClass.push('label-with-count')
   return (
-    <Checkbox
-      id={`${field}_${itemName}`}
-      label={label}
-      checked={selected?.includes(item)}
-      className='nested'
-      onChange={onChange}
-      disabled={showCounts && count === 0}
-    />
+    <div className={containerClass.join(' ')}>
+      <Checkbox
+        id={`${field}_${itemName}`}
+        label={label}
+        checked={selected ? selected.includes(item) : false}
+        onChange={onChange}
+        disabled={disabled}
+      />
+      {disabled ? null : <Count field={field} value={item} padRight={padRight} />}
+    </div>
   )
 }

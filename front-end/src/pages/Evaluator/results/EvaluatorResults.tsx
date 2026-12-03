@@ -140,7 +140,7 @@ export default function EvaluatorResults({
                 <div className='results'>
                   {view === 'all' ? (
                     <FilterSidebar
-                      hits={totalHits}
+                      hitsCount={totalHits}
                       eventId={eventId}
                       evaluatorId={evaluatorId}
                     />
