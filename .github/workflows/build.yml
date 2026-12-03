@@ -33,9 +33,13 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
-      - uses: cfpb/actions/docker-build-push@5b3ff0ebe0ac88a69752a6e0fff1b73a2f6ebcf9
+      - uses: cfpb/actions/docker-build-push@3b6780d1abd133be8aa93da8af78d874d0b52ad6
         with:
           image-name: metro2-backend-base
           context: ./django
           target: base
           token: ${{ secrets.GITHUB_TOKEN }}
+          scan: true
+          scan-mode: report
+          scanner-client-id: ${{ secrets.WIZ_CLIENT_ID }}
+          scanner-client-secret: ${{ secrets.WIZ_CLIENT_SECRET }}
