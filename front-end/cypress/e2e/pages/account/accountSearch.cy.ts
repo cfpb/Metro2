@@ -314,6 +314,40 @@ describe('Account search', () => {
     })
   })
 
+  describe('Account search number integrity', () => {
+    it('Should maintain precision of large numbers entered in search field', () => {
+      cy.setCookie(PII_COOKIE_NAME, 'true')
+      cy.viewport(1920, 1080)
+      cy.visit('/events/1/accounts/')
+      page.interceptSearch('55555555555555527369', [ACCOUNT_ONE], 'accountSearch')
+      page.getSearchInput().type('55555555555555527369')
+      page.clickSearchButton()
+
+      cy.wait(['@accountSearch'])
+      page.hasAccountSearchQuerystring('55555555555555527369')
+      page.getSearchInput().should('have.value', '55555555555555527369')
+
+      page.getSearchResults().should('be.visible')
+      table.hasRowCount(1)
+    })
+
+    it('Should maintain precision of large numbers entered in query string', () => {
+      cy.setCookie(PII_COOKIE_NAME, 'true')
+      cy.viewport(1920, 1080)
+      cy.visit('/events/1/accounts/')
+      page.interceptSearch('55555555555555527369', [ACCOUNT_ONE], 'accountSearch')
+      cy.visit('/events/1/accounts?cons_acct_num=55555555555555527369')
+
+      cy.wait(['@accountSearch'])
+      page.hasAccountSearchQuerystring('55555555555555527369')
+      // the account number should not be rounded to 55555555555555530000
+      page.getSearchInput().should('have.value', '55555555555555527369')
+
+      page.getSearchResults().should('be.visible')
+      table.hasRowCount(1)
+    })
+  })
+
   describe('Account search validation', () => {
     describe('Form validation', () => {
       beforeEach(() => {
