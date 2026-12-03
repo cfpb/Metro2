@@ -40,6 +40,6 @@ jobs:
           target: base
           token: ${{ secrets.GITHUB_TOKEN }}
           scan: true
-          scan-mode: report
+          scan-mode: ${{ github.event_name == 'pull_request' && 'enforce' || 'report' }}
           scanner-client-id: ${{ secrets.WIZ_CLIENT_ID }}
           scanner-client-secret: ${{ secrets.WIZ_CLIENT_SECRET }}
