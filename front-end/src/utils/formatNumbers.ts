@@ -1,6 +1,7 @@
-export function isNumeric(value: unknown) {
-  return value !== '' && value !== null && Number.isFinite(Number(value))
-}
+export const isNumeric = (value: unknown) =>
+  typeof value === 'string' && value.trim() !== ''
+    ? Number.isFinite(Number(value))
+    : Number.isFinite(value)
 
 export const numberFormatter = new Intl.NumberFormat('en-US', {
   notation: 'standard'
