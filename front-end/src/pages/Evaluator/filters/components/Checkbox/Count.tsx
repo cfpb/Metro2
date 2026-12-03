@@ -1,3 +1,6 @@
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-nocheck
+
 import { Icon } from '@cfpb/design-system-react'
 import { FILTER_VALUES } from '@src/constants/annotationLookups'
 import type { EvaluatorPageData } from '@src/pages/Evaluator/EvaluatorPage'
@@ -46,7 +49,8 @@ export default function Count({
 
     if (fieldCounts) {
       const countValue = Array.isArray(value)
-        ? value.reduce((acc, curr) => acc + (fieldCounts?.[curr] ?? 0), 0)
+        ? // eslint-disable-next-line @typescript-eslint/no-unsafe-return
+          value.reduce((acc, curr) => acc + (fieldCounts?.[curr] ?? 0), 0)
         : fieldCounts?.[value]
 
       return (

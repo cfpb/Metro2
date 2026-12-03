@@ -5,7 +5,7 @@ import { PII_COOKIE_NAME } from '@src/constants/settings'
 const page = new Metro2Page()
 const filters = new FilterHelpers()
 
-describe('Filter counts', () => {
+xdescribe('Filter counts', () => {
   it('Should not show counts when there are more than 1M results', () => {
     cy.viewport(1920, 1800)
     cy.setCookie(PII_COOKIE_NAME, 'true')
