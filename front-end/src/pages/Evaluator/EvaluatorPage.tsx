@@ -7,7 +7,7 @@ import type { ReactElement } from 'react'
 import EvaluatorOverview from './overview/EvaluatorOverview'
 import EvaluatorResults from './results/EvaluatorResults'
 
-interface EvaluatorPageData {
+export interface EvaluatorPageData {
   evaluatorMetadata: EvaluatorMetadata
   eventData: Event
   userData: User

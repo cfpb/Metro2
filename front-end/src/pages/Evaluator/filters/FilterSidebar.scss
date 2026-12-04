@@ -30,19 +30,21 @@
         padding-right: 0;
 
         > .nested {
-          margin-left: 1.75rem;
+          margin-left: 1.75em;
         }
 
-        > .o-expandable:first-child {
-          margin-top: -1rem;
+        > .o-expandable:first-child,
+        > .checkbox-row:first-child {
+          margin-top: -1em;
         }
 
-        > .o-expandable:last-child {
-          margin-bottom: -1rem;
+        > .o-expandable:last-child,
+        > .checkbox-row:last-child {
+          margin-bottom: -1em;
         }
 
         .m-form-field--checkbox + .o-expandable {
-          margin-top: 0.75rem;
+          margin-top: 0.75em;
         }
       }
     }
@@ -55,15 +57,12 @@
   }
 
   // show lines between checkboxes in sidebar filters
-  .m-form-field--checkbox + .m-form-field--checkbox {
+  .checkbox-row + .checkbox-row {
     border-top: 1px solid var(--gray-40);
-    padding-top: 0.75em;
   }
 
-  .m-form-field--checkbox.nested {
-    padding: 1em;
-    margin-top: -1em;
-    margin-bottom: -1em;
+  .checkbox-row {
+    padding: em-from-px(10) 1em;
   }
 
   .o-expandable.nested--level-2 {
@@ -119,5 +118,15 @@
     &--pad-right {
       padding-right: em-from-px(47);
     }
+  }
+}
+
+.o-expandable__header > .label-with-count {
+  width: 100%;
+}
+
+.o-expandable__content > .label-with-count {
+  .count {
+    padding-right: em-from-px(10);
   }
 }
