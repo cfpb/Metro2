@@ -53,6 +53,7 @@ interface TableProperties<T> {
   isSortedOnServer?: boolean
   sizeColumnsToFit?: boolean
   showNoResultsMessage?: boolean
+  columnProps?: object
 }
 
 export default function Table<T extends object>({
@@ -66,7 +67,8 @@ export default function Table<T extends object>({
   defaultSort,
   isSortedOnServer = false,
   sizeColumnsToFit = false,
-  showNoResultsMessage = false
+  showNoResultsMessage = false,
+  columnProps = {}
 }: TableProperties<T>): ReactElement {
   const gridReference = useRef<AgGridReact<T>>(null)
 
@@ -86,6 +88,12 @@ export default function Table<T extends object>({
         defaultState: { sort: null } // clear any other sort state in the table
       })
     }, 0)
+  }
+
+  const defaultColDef = {
+    resizable: resizableColumns,
+    ...columnDefaults,
+    ...columnProps
   }
 
   /* onDataChanged
@@ -156,7 +164,7 @@ export default function Table<T extends object>({
         onRowDataUpdated={onDataChanged}
         onFirstDataRendered={onFirstDataRendered}
         columnDefs={columnDefinitions}
-        defaultColDef={{ resizable: resizableColumns, ...columnDefaults }}
+        defaultColDef={defaultColDef}
         domLayout={tableHeight === 'fixed' ? 'normal' : 'autoHeight'}
         autoSizeStrategy={resizableColumns ? { type: 'fitCellContents' } : undefined}
         columnTypes={columnTypes}

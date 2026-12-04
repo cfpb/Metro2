@@ -100,6 +100,12 @@ export class Metro2Table {
     })
   }
 
+  otherColumnsShouldNotBeSortable(field: string) {
+    cy.get(`.ag-header-cell:not([col-id="${field}"])`).each(cell => {
+      cy.wrap(cell).find('.ag-sort-indicator-icon').should('have.class', 'ag-hidden')
+    })
+  }
+
   clickSortButton(field: string) {
     cy.get(`.ag-header-cell[col-id="${field}"]`)
       .find('.ag-sort-indicator-container')
