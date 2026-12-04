@@ -61,9 +61,10 @@ export default function CheckboxFilterItem({
       }
     })
   }
-  const disabled = showCounts && count === 0
+  const isDisabled = showCounts && count === 0
+  const isSelected = selected.includes(item)
   const containerClass = ['checkbox-row', 'nested']
-  if (!disabled) containerClass.push('label-with-count')
+  if (!isDisabled) containerClass.push('label-with-count')
   return (
     <div className={containerClass.join(' ')}>
       <Checkbox
@@ -71,9 +72,16 @@ export default function CheckboxFilterItem({
         label={label}
         checked={selected ? selected.includes(item) : false}
         onChange={onChange}
-        disabled={disabled}
+        disabled={isDisabled}
       />
-      {disabled ? null : <Count field={field} value={item} padRight={padRight} />}
+      {isDisabled ? null : (
+        <Count
+          field={field}
+          value={item}
+          padRight={padRight}
+          selected={isSelected}
+        />
+      )}
     </div>
   )
 }
