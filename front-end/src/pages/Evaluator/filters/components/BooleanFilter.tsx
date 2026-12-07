@@ -1,7 +1,5 @@
 import Accordion from '@src/components/Accordion/Accordion'
-import type { booleanFilterValue } from '@src/components/Filters/BooleanFilter/BooleanFilter'
 import BooleanFilter from '@src/components/Filters/BooleanFilter/BooleanFilter'
-import type { EvaluatorSearch } from '@src/pages/Evaluator/utils/evaluatorSearchSchema'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import type { ReactElement } from 'react'
 
@@ -20,12 +18,12 @@ export default function EvaluatorBooleanFilter({
 
   const queryStringValue = useSearch({
     strict: false,
-    select: search => search[field as keyof EvaluatorSearch]
+    select: search => search[field]
   })
 
   const onChange = (event: React.ChangeEvent<HTMLInputElement>): void => {
     const { name, checked } = event.currentTarget
-    let currentValue = queryStringValue
+    let currentValue = queryStringValue as string | undefined
 
     if (checked) {
       if (currentValue === undefined) {
@@ -62,7 +60,7 @@ export default function EvaluatorBooleanFilter({
       openOnLoad={queryStringValue !== undefined}>
       <BooleanFilter
         id={field}
-        selected={queryStringValue as booleanFilterValue}
+        selected={queryStringValue}
         onChange={onChange}
         label_0={`No ${checkboxLabel}`}
         label_1={`Has a ${checkboxLabel}`}

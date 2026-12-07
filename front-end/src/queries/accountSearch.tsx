@@ -1,15 +1,15 @@
 import type AccountSummary from '@src/types/AccountSummary'
 import { annotateM2FieldValue } from '@src/utils/annotations'
-import { customStringify } from '@src/utils/customStringify'
 import fetchData from '@src/utils/fetchData'
+import { stringifySearchParams } from '@src/utils/stringifySearchParams'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
 export const fetchAccounts = async (
   eventId: string,
-  accountIds: string | string[]
+  accountIds?: string | string[] | null
 ): Promise<AccountSummary[] | []> => {
-  const searchParam = customStringify(accountIds)
-  const url = `/api/events/${eventId}/account/?cons_acct_num=${searchParam}`
+  const searchParam = stringifySearchParams({ cons_acct_num: accountIds })
+  const url = `/api/events/${eventId}/account/${searchParam}`
   const data = await fetchData<AccountSummary[] | []>(url, 'accounts')
   // Add annotations for portfolio and account type fields
   for (const acct of data) {
@@ -21,7 +21,7 @@ export const fetchAccounts = async (
 
 export const accountsQueryOptions = (
   eventId: string,
-  accountIds: string | string[]
+  accountIds?: string | string[] | null
 ) =>
   queryOptions({
     queryKey: ['events', eventId, 'accounts', accountIds],

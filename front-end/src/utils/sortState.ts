@@ -50,13 +50,12 @@ into a single string with commas separating the array values.
 
 Loading a page with a sort parameter in the URL
 
-When the router loads a page with a sort param in the querystring, it
-uses the `customParser` function to convert the sort param into an array
-if it contains commas.
+When the router loads a page with a sort param in the querystring,
+the sort param is converted to an array during the validation process.
 
-Validation should be configured on routes where a sort param is expected
-using the `validateSortQueryParams` function to screen out any values
-from the sort array that aren't in a whitelist of field names.
+Validation needs to be configured on routes where a sort param is expected
+using the `validateSortQueryParams` function to implement array conversion
+and screen out any values that aren't in a whitelist of field names.
 
 The table component uses the router's `useSearch` hook to get the validated sort array,
 converts it to a column state object with `generateColumnStateFromSortArray`,
@@ -132,7 +131,7 @@ export const generateSortArrayFromColumnState = (
   columnStateArray?: ColumnState[]
 ): string[] | undefined => {
   if (!columnStateArray) {
-    return;
+    return
   }
 
   // Filter non-sorted columns out,
@@ -148,8 +147,7 @@ export const generateSortArrayFromColumnState = (
 /**
 validateSortQueryParams
 
-Validates sort query params that have been parsed from
-querystring using the `customParser` function.
+Validates sort query params that have been parsed from querystring.
 
 A valid multisort querystring param would contain one or more
 valid field names, prefixed by '-' for descending sort:
@@ -164,9 +162,10 @@ or an array of valid field names, with or without a '-' prefix:
 'field_one' OR
 ['field_one', '-field_two']
 
-This function takes whatever sort value was parsed from the querystring
-and a list of valid fields, filters out anything that is not in the valid
-field list, and returns either an array of valid sortable field names
+This function takes the sort value that was parsed from the querystring
+and a list of valid fields. If the value is a string, it converts the
+value to an array, filters out empty items and items that don't appear
+in valid value list, and returns either arry of valid sortable field names
 or undefined.
 
 @param {unknown} sortQueryStringVal - An unknown value
@@ -176,15 +175,16 @@ or undefined.
 export const validateSortQueryParams = (
   sortQueryStringVal: unknown,
   validKeys: (number | string)[]
-): string[] | undefined => {
-  const validValues = []
-  const arr = Array.isArray(sortQueryStringVal)
-    ? sortQueryStringVal
-    : [sortQueryStringVal]
-  for (const item of arr) {
-    const trimmed = String(item).trim()
-    const value = trimmed.startsWith('-') ? trimmed.slice(1) : trimmed
-    if (validKeys.includes(value)) validValues.push(trimmed)
+): unknown => {
+  if (typeof sortQueryStringVal === 'string') {
+    const validValues = []
+    const arr = sortQueryStringVal.split(',').filter(Boolean)
+    for (const item of arr) {
+      const trimmed = item.trim()
+      const value = trimmed.startsWith('-') ? trimmed.slice(1) : trimmed
+      if (validKeys.includes(value)) validValues.push(trimmed)
+    }
+    return validValues.length > 0 ? validValues : undefined
   }
-  return validValues.length > 0 ? validValues : undefined
+  return sortQueryStringVal
 }

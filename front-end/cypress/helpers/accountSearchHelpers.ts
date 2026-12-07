@@ -1,13 +1,12 @@
-import type { AccountSearchSchema } from '@src/pages/Account/AccountSearchPage/utils/accountSearchSchema'
 import type AccountSummary from '@src/types/AccountSummary'
-import { stringifySearchParams } from '@src/utils/customStringify'
+import { stringifySearchParams } from '@src/utils/stringifySearchParams'
 
 export class AccountSearchPage {
   searchInput() {
     return 'account-search-input'
   }
 
-  getQueryString(params?: AccountSearchSchema) {
+  getQueryString(params?: object) {
     return params ? stringifySearchParams(params) : ''
   }
 
