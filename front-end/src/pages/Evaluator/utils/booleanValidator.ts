@@ -1,12 +1,16 @@
 import { z } from 'zod'
 
-const BooleanStringValidator = 
-  z
-    .union([
-      z.boolean().transform(val => val.toString()),
-      z.enum(['any', 'true', 'false', ''])
-    ])
-    .catch('')
-    .optional()
+/**
+
+Validates a Boolean-like string value from the query string.
+
+Valid values are 'true', 'false', or 'any' (either 'true' or 'false').
+
+*/
+
+const BooleanStringValidator = z
+  .enum(['any', 'true', 'false'])
+  .optional()
+  .catch(undefined)
 
 export default BooleanStringValidator

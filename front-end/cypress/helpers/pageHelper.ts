@@ -1,5 +1,5 @@
 import { PII_COOKIE_NAME } from '@src/constants/settings'
-import { stringifySearchParams } from 'utils/customStringify'
+import { stringifySearchParams } from '@src/utils/stringifySearchParams'
 
 export class Metro2Page {
   getLocatorBar() {

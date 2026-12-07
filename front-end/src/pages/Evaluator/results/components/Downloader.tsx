@@ -5,13 +5,13 @@ import type { EvaluatorSearch } from '@src/pages/Evaluator/utils/evaluatorSearch
 import { filterParams } from '@src/pages/Evaluator/utils/evaluatorSearchSchema'
 import type AccountRecord from '@src/types/AccountRecord'
 import type Event from '@src/types/Event'
-import { stringifySearchParams } from '@src/utils/customStringify'
 import {
   downloadData,
   downloadFileFromURL,
   generateDownloadData
 } from '@src/utils/downloads'
 import { formatNumber } from '@src/utils/formatNumbers'
+import { stringifySearchParams } from '@src/utils/stringifySearchParams'
 import type { ReactElement } from 'react'
 import { useState } from 'react'
 
