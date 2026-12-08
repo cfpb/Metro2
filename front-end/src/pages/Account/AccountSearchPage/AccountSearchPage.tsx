@@ -21,7 +21,7 @@ export default function AccountSearchPage(): ReactElement {
   )
 
   return (
-    <>
+    <div className='account-search'>
       <LocatorBar
         heading='Account search'
         breadcrumbs={[
@@ -45,6 +45,6 @@ export default function AccountSearchPage(): ReactElement {
           <AccountSearchResults accountIds={cons_acct_num} eventId={eventData.id} />
         ) : null}
       </div>
-    </>
+    </div>
   )
 }
