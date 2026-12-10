@@ -1,11 +1,13 @@
 import { Alert } from '@cfpb/design-system-react'
+import CopyUrl from '@src/components/CopyUrl'
 import Loader from '@src/components/Loader/Loader'
 import Table from '@src/components/Table/Table'
-
 import { Link } from '@tanstack/react-router'
 
+import ErrorMessage from '@src/components/Error/ErrorMessage'
 import { useAccounts } from '@src/queries/accountSearch'
 import { type ReactElement } from 'react'
+import './AccountSearchResults.scss'
 
 interface AccountSearchProperties {
   accountIds: string[]
@@ -17,11 +19,23 @@ export default function AccountSearchResults({
   eventId
 }: AccountSearchProperties): ReactElement | null {
   // Fetch the data for these accounts
-  const { data, isFetching } = useAccounts(String(eventId), accountIds.join(','))
+  const { data, isError, isFetching } = useAccounts(String(eventId), accountIds)
 
   // Show loader if data is being fetched
   if (isFetching) {
     return <Loader message='Searching for accounts' />
+  }
+
+  if (isError) {
+    return (
+      <ErrorMessage
+        title="We couldn't load your search results"
+        description='Reload the page to try again. If the problem continues, try a simpler search or save the URL for later and contact an administrator.'
+        primaryAction={<CopyUrl />}
+        emailSubject='Account search error'
+        isEmailLinkButton={false}
+      />
+    )
   }
 
   // Generate colDefs
@@ -38,7 +52,7 @@ export default function AccountSearchResults({
           {value}
         </Link>
       )
-    }, //tooltipField: 'cons_acct_num'
+    },
     { field: 'port_type', headerName: 'Portfolio type' },
     { field: 'acct_type', headerName: 'Account type' }, //tooltipField: 'acct_type'
     {
@@ -53,8 +67,7 @@ export default function AccountSearchResults({
     }
   ]
 
-  // Check if any searched-for accounts are missing from the data
-  // the API returned
+  // Check if any searched-for accounts are missing in the data from the API
   const notFoundAccounts = new Set()
   let foundAccounts = new Set()
 
