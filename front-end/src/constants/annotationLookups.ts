@@ -77,7 +77,7 @@ export const SPECIAL_COMMENT_CODE_LOOKUP = {
   C: 'Paid by Co-maker or Guarantor.',
   H: 'Loan assumed by another party.',
   I: 'Election of Remedy',
-  M: 'Account Closed at Credit Grantor’s Request',
+  M: "Account Closed at Credit Grantor's Request",
   O: 'Account transferred to another company/servicer.',
   S: 'Special handling. Contact credit grantor for additional information.',
   V: 'Adjustment pending.',
@@ -128,15 +128,15 @@ export const SPECIAL_COMMENT_CODE_LOOKUP = {
 } as const
 
 export const COMPLIANCE_CONDTION_CODE_LOOKUP = {
-  XA: 'Account closed at consumer’s request',
+  XA: "Account closed at consumer's request",
   XB: 'Data furnisher conducting investigation after consumer disputed account information under FCRA',
   XC: 'FCRA dispute investigation completed; consumer disagrees',
-  XD: 'Account closed at consumer’s request; data furnisher conducting investigation after consumer disputed account information under FCRA',
-  XE: 'Account closed at consumer’s request; data furnisher completed its investigation; consumer disagrees with results ',
+  XD: "Account closed at consumer's request; data furnisher conducting investigation after consumer disputed account information under FCRA",
+  XE: "Account closed at consumer's request; data furnisher completed its investigation; consumer disagrees with results ",
   XF: 'Data furnisher conducting investigation after consumer disputed account information under FCRA',
   XG: 'FCRA dispute investigation completed; consumer disagrees',
   XH: 'Account previously in dispute; investigation completed',
-  XJ: 'Account closed at consumer’s request; data furnisher conducting investigation after consumer disputed account information under FCRA',
+  XJ: "Account closed at consumer's request; data furnisher conducting investigation after consumer disputed account information under FCRA",
   XR: 'Removes most recently reported code'
 } as const
 
