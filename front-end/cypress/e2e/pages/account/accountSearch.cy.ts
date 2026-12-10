@@ -173,6 +173,36 @@ describe('Account search', () => {
     })
   })
 
+  describe('API request error handling', () => {
+    it('Should show error message when ', () => {
+      cy.setCookie(PII_COOKIE_NAME, 'true')
+      cy.viewport(1920, 1080)
+
+      // intercept api request
+      page.interceptSearch('1234,5678', [ACCOUNT_ONE, ACCOUNT_TWO], 'accountSearch')
+
+      cy.intercept('GET', `/api/events/1/account/?cons_acct_num=4567`, {
+        statusCode: 500,
+        body: { error: 'Bad Request' }
+      }).as('accountSearch')
+
+      // navigate to search page with account ids in query params
+      cy.visit('/events/1/accounts/?cons_acct_num=4567')
+
+      page.getSearchInput().should('have.value', '4567')
+
+      // // wait for data
+      cy.wait(['@accountSearch'])
+
+      // // Search results should be visible
+      table.hasRowCount(0)
+      page.getSearchResults().should('not.exist')
+      page.getSearchResultsMessage().should('not.exist')
+      page.getNotFoundMessage().should('not.exist')
+      cy.findByTestId('error-message').should('be.visible')
+    })
+  })
+
   describe('Search via query param', () => {
     it('Should load search results based on query params', () => {
       cy.setCookie(PII_COOKIE_NAME, 'true')

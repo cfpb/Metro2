@@ -1,4 +1,5 @@
 import { Button, Icon, TextArea, WellContainer } from '@cfpb/design-system-react'
+import { useAccounts } from '@src/queries/accountSearch'
 import { getSanitizedArrayFromString } from '@src/utils/getSanitizedArrayFromString'
 import { useNavigate } from '@tanstack/react-router'
 import { useRef, type ReactElement } from 'react'
@@ -13,7 +14,16 @@ export default function AccountSearchBar({
   eventId
 }: AccountSearchBarProperties): ReactElement {
   const inputReference = useRef<HTMLTextAreaElement>(null)
-  const initialValue = accountIds?.length ? accountIds.join(', ') : ''
+  const hasSearchTerms = !!accountIds?.length
+  const initialValue = hasSearchTerms ? accountIds.join(', ') : ''
+
+  // If there are account ids in the query params, access the request for account data
+  // and see if it has errored. If it has, we want to refresh the query cache if
+  // the user tries to resubmit their search. (For now we do that by reloading
+  // the page, but we could also directly clear the cache.)
+  const { isError } = useAccounts(String(eventId), accountIds, {
+    enabled: hasSearchTerms
+  })
 
   const navigate = useNavigate()
 
@@ -23,8 +33,14 @@ export default function AccountSearchBar({
     // Get the value from the search input
     const searchString = inputReference.current.value
 
-    // Sanitize the search string
+    // Sanitize the search input value and convert to array
     const searchIds = getSanitizedArrayFromString(searchString)
+
+    // If the API request for the data failed and the search value hasn't changed,
+    // reload the page
+    if (isError && JSON.stringify(searchIds) === JSON.stringify(accountIds)) {
+      location.reload()
+    }
 
     // Navigate to account search page with account ids in querystring
     void navigate({
@@ -35,7 +51,7 @@ export default function AccountSearchBar({
         return searchIds.length === 0
           ? {}
           : {
-              cons_acct_num: searchIds
+              cons_acct_num: [...new Set(searchIds)]
             }
       }
     })
