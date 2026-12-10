@@ -152,6 +152,7 @@ export default function EvaluatorResults({
                       eventData={eventData}
                       isLoading={isFetching}
                       isLoadingError={isLoadingError}
+                      fieldsUsed={evaluatorMetadata.fields_used ?? []}
                     />
                     {view === 'all' && currentHits > 0 ? (
                       <div className='results__pagination'>

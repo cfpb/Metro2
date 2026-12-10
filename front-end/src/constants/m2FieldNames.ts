@@ -13,7 +13,7 @@ const M2_FIELD_NAMES = new Map([
   ['id_num', 'ID number'],
   ['terms_dur', 'Terms duration'],
   ['terms_freq', 'Terms frequency'],
-  ['smpa', 'Scheduled monthly payment amount'],
+  ['smpa', 'SMPA (Scheduled monthly payment amount)'],
   ['actual_pmt_amt', 'Actual payment amount'],
   ['acct_stat', 'Account status'],
   ['pmt_rating', 'Payment rating'],
@@ -32,10 +32,7 @@ const M2_FIELD_NAMES = new Map([
   ['ecoa', 'ECOA code for account holder'],
   ['ecoa_assoc', 'ECOA codes for associated consumers'],
   ['cons_info_ind', 'Consumer information indicator'],
-  [
-    'cons_info_ind_assoc',
-    'Consumer information indicator - J1+J2 segments'
-  ],
+  ['cons_info_ind_assoc', 'Consumer information indicator - J1+J2 segments'],
   ['k2__purch_sold_ind', 'Purchased-sold indicator (K2)'],
   ['k2__purch_sold_name', 'Purchased-sold name (K2)'],
   ['k4__spc_pmt_ind', 'Specialized payment indicator (K4)'],
@@ -46,18 +43,11 @@ const M2_FIELD_NAMES = new Map([
   ['l1__new_acc_num', 'New consumer account number (L1)'],
   ['l1__new_id_num', 'New identification number (L1)'],
   ['previous_values__activity_date', 'Prior activity date'],
-  ['previous_values__port_type', 'Prior portfolio type'],
-  ['previous_values__acct_type', 'Prior account type'],
-  ['previous_values__date_open', 'Prior date open'],
-  ['previous_values__id_num', 'Prior ID number'],
   ['previous_values__acct_stat', 'Prior account status'],
-  ['previous_values__pmt_rating', 'Prior payment rating'],
   ['previous_values__current_bal', 'Prior current balance'],
   ['previous_values__orig_chg_off_amt', 'Prior original charge-off amount'],
   ['previous_values__dofd', 'Prior DOFD'],
   ['previous_values__date_closed', 'Prior date closed'],
-  ['previous_values__ecoa', 'Prior ECOA code for account holder'],
-  ['previous_values__ecoa_assoc', 'Prior ECOA code for associated consumers'],
   [
     'previous_values__cons_info_ind',
     'Prior bankruptcy - Consumer information indicator for account holder'
@@ -67,6 +57,13 @@ const M2_FIELD_NAMES = new Map([
     'Prior bankruptcy - Consumer information indicator for associated consumers'
   ],
   ['previous_values__l1__change_ind', 'Prior account change indicator (L1)'],
+  ['previous_values__pmt_rating', 'Prior payment rating'],
+  ['previous_values__port_type', 'Prior portfolio type'],
+  ['previous_values__acct_type', 'Prior account type'],
+  ['previous_values__date_open', 'Prior date open'],
+  ['previous_values__id_num', 'Prior ID number'],
+  ['previous_values__ecoa', 'Prior ECOA code for account holder'],
+  ['previous_values__ecoa_assoc', 'Prior ECOA code for associated consumers'],
   ['previous_values__l1__new_acc_num', 'Prior new consumer account number (L1)'],
   ['previous_values__l1__new_id_num', 'Prior new identification number (L1)']
 ])

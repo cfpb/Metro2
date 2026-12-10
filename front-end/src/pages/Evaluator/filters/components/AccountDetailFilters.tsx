@@ -106,8 +106,8 @@ export default function AccountDetailFilters({
   )
 
   return (
-    <>
-      <div className='u-mb5'>
+    <div className='filter-toggle-section'>
+      <div className='u-mb5 u-mt15'>
         <Toggle
           label='Show dynamic filter counts'
           id='show-dynamic-counts'
@@ -134,6 +134,6 @@ export default function AccountDetailFilters({
           />
         )
       })}
-    </>
+    </div>
   )
 }

@@ -184,7 +184,7 @@ describe('Account search', () => {
       // navigate to search page with account ids in query params
       cy.visit('/events/1/accounts?cons_acct_num=1234,5678')
 
-      page.getSearchInput().should('have.value', '1234,5678')
+      page.getSearchInput().should('have.value', '1234, 5678')
 
       // wait for data to load
       cy.wait(['@accountSearch'])
@@ -354,41 +354,57 @@ describe('Account search', () => {
         cy.setCookie(PII_COOKIE_NAME, 'true')
         cy.viewport(1920, 1080)
         cy.visit('/events/1/accounts/')
-        page.interceptSearch('1234', [ACCOUNT_ONE], 'accountSearch')
+        page.interceptSearch(
+          '1234,5678',
+          [ACCOUNT_ONE, ACCOUNT_TWO],
+          'accountSearch'
+        )
       })
 
       it('Should sanitize html tags but keep any content in search input', () => {
-        page.getSearchInput().type('<p>1234</p>')
+        page.getSearchInput().type('<p>1234 5678</p>')
         page.clickSearchButton()
 
-        page.hasAccountSearchQuerystring('1234')
-        page.getSearchInput().should('have.value', '1234')
+        page.hasAccountSearchQuerystring('1234,5678')
+        page.getSearchInput().should('have.value', '1234, 5678')
         page.getSearchResults().should('be.visible')
-        table.hasRowCount(1)
+        table.hasRowCount(2)
       })
 
       it('Should remove extraneous spaces in form input', () => {
-        page.getSearchInput().type('  1234   ')
+        page.getSearchInput().type('  1234   5678   ')
         page.clickSearchButton()
 
         cy.wait(['@accountSearch'])
-        page.hasAccountSearchQuerystring('1234')
-        page.getSearchInput().should('have.value', '1234')
+        page.hasAccountSearchQuerystring('1234,5678')
+        page.getSearchInput().should('have.value', '1234, 5678')
 
         page.getSearchResults().should('be.visible')
-        table.hasRowCount(1)
+        table.hasRowCount(2)
       })
 
       it('Should remove extraneous commas in form input', () => {
-        page.getSearchInput().type('1234, , ,')
+        page.getSearchInput().type('1234, , ,5678,,,')
         page.clickSearchButton()
 
         cy.wait(['@accountSearch'])
-        page.hasAccountSearchQuerystring('1234')
-        page.getSearchInput().should('have.value', '1234')
+        page.hasAccountSearchQuerystring('1234,5678')
+        page.getSearchInput().should('have.value', '1234, 5678')
 
         page.getSearchResults().should('be.visible')
-        table.hasRowCount(1)
+        table.hasRowCount(2)
+      })
+
+      it('Should remove extraneous new lines and tabs in form input', () => {
+        page.getSearchInput().type('  \t\t\t1234,,\n  \n,5678\n,,,  ')
+        page.clickSearchButton()
+
+        cy.wait(['@accountSearch'])
+        page.hasAccountSearchQuerystring('1234,5678')
+        page.getSearchInput().should('have.value', '1234, 5678')
+
+        page.getSearchResults().should('be.visible')
+        table.hasRowCount(2)
       })
     })
 
@@ -429,6 +445,22 @@ describe('Account search', () => {
 
         page.getSearchResults().should('be.visible')
         table.hasRowCount(1)
+      })
+
+      it('Should remove extraneous new lines and tabs in form input', () => {
+        page.interceptSearch(
+          '1234,5678',
+          [ACCOUNT_ONE, ACCOUNT_TWO],
+          'accountSearch'
+        )
+        cy.visit('/events/1/accounts?cons_acct_num=  \t\t\t1234,,\n  \n,5678\n,,,  ')
+
+        cy.wait(['@accountSearch'])
+        page.hasAccountSearchQuerystring('1234,5678')
+        page.getSearchInput().should('have.value', '1234, 5678')
+
+        page.getSearchResults().should('be.visible')
+        table.hasRowCount(2)
       })
     })
   })

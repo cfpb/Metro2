@@ -1,8 +1,7 @@
 import type { EvaluatorSearch } from '@src/pages/Evaluator/utils/evaluatorSearchSchema'
 import type { EvaluatorFacetData } from '@src/types/EvaluatorFacets'
-import { stringifySearchParams } from '@src/utils/customStringify'
 // import fetchData from '@src/utils/fetchData'
-import type { UseQueryOptions, UseQueryResult } from '@tanstack/react-query'
+import { stringifySearchParams } from '@src/utils/stringifySearchParams'
 import { keepPreviousData, queryOptions, useQuery } from '@tanstack/react-query'
 
 export const fetchEvaluatorFacets = async (
@@ -27,7 +26,7 @@ export const evaluatorFacetsQueryOptions = (
   evaluatorId: string,
   query: EvaluatorSearch | Record<PropertyKey, never> = {},
   additionalParams: object = {}
-): UseQueryOptions<EvaluatorFacetData, Error, EvaluatorFacetData, string[]> => {
+) => {
   // get a list of filters in the querystring that affect facet counts
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { page, page_size, view, sort, ...filters } = query
@@ -58,7 +57,7 @@ export const useEvaluatorFacets = (
   evaluatorId: number | string,
   query?: EvaluatorSearch,
   additionalParams?: object
-): UseQueryResult<EvaluatorFacetData> => {
+) => {
   return useQuery<EvaluatorFacetData, Error, EvaluatorFacetData, string[]>(
     evaluatorFacetsQueryOptions(
       String(eventId),

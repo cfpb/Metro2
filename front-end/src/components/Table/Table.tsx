@@ -53,6 +53,7 @@ interface TableProperties<T> {
   isSortedOnServer?: boolean
   sizeColumnsToFit?: boolean
   showNoResultsMessage?: boolean
+  columnProps?: object
 }
 
 export default function Table<T extends object>({
@@ -65,8 +66,9 @@ export default function Table<T extends object>({
   isLoadingError,
   defaultSort,
   isSortedOnServer = false,
-  sizeColumnsToFit = false,
-  showNoResultsMessage = false
+  // sizeColumnsToFit = false,
+  showNoResultsMessage = false,
+  columnProps = {}
 }: TableProperties<T>): ReactElement {
   const gridReference = useRef<AgGridReact<T>>(null)
 
@@ -88,6 +90,12 @@ export default function Table<T extends object>({
     }, 0)
   }
 
+  const defaultColDef = {
+    resizable: resizableColumns,
+    ...columnDefaults,
+    ...columnProps
+  }
+
   /* onDataChanged
    *
    * When new data is loaded in the table,
@@ -102,7 +110,6 @@ export default function Table<T extends object>({
     if (defaultSort) {
       updateTableSortState()
     }
-    if (sizeColumnsToFit) gridReference.current?.api.sizeColumnsToFit()
   }
 
   /* onSortChanged
@@ -156,9 +163,9 @@ export default function Table<T extends object>({
         onRowDataUpdated={onDataChanged}
         onFirstDataRendered={onFirstDataRendered}
         columnDefs={columnDefinitions}
-        defaultColDef={{ resizable: resizableColumns, ...columnDefaults }}
+        defaultColDef={defaultColDef}
         domLayout={tableHeight === 'fixed' ? 'normal' : 'autoHeight'}
-        autoSizeStrategy={resizableColumns ? { type: 'fitCellContents' } : undefined}
+        // autoSizeStrategy={resizableColumns ? { type: 'fitCellContents' } : undefined}
         columnTypes={columnTypes}
         noRowsOverlayComponent={NoResultsMessage}
         noRowsOverlayComponentParams={{ isError: isLoadingError }}

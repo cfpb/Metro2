@@ -1,6 +1,28 @@
-import { formatNumber, formatUSD } from './formatNumbers'
+import { formatNumber, formatUSD, isNumeric } from './formatNumbers'
 
 const UNDEFINED = undefined
+
+describe('isNumeric', () => {
+  it('returns true for numeric values', () => {
+    expect(isNumeric(123)).toEqual(true)
+    expect(isNumeric(0)).toEqual(true)
+    expect(isNumeric('123')).toEqual(true)
+    expect(isNumeric('000123')).toEqual(true)
+    expect(isNumeric('0')).toEqual(true)
+  })
+
+  it('returns false for non-numeric values', () => {
+    expect(isNumeric(null)).toEqual(false)
+    expect(isNumeric(undefined)).toEqual(false)
+    expect(isNumeric(NaN)).toEqual(false)
+    expect(isNumeric({ 1: 2 })).toEqual(false)
+    expect(isNumeric([1, 2])).toEqual(false)
+    expect(isNumeric('')).toEqual(false)
+    expect(isNumeric(' '.repeat(3))).toEqual(false)
+    expect(isNumeric('abc')).toEqual(false)
+    expect(isNumeric('abc123')).toEqual(false)
+  })
+})
 
 describe('formatNumber', () => {
   it('returns a formatted string when passed a number', () => {

@@ -1,6 +1,7 @@
-export function isNumeric(value: unknown) {
-  return value !== '' && value !== null && Number.isFinite(Number(value))
-}
+export const isNumeric = (value: unknown) =>
+  typeof value === 'string' && value.trim() !== ''
+    ? Number.isFinite(Number(value))
+    : Number.isFinite(value)
 
 export const numberFormatter = new Intl.NumberFormat('en-US', {
   notation: 'standard'
@@ -27,7 +28,9 @@ Formats a number as a string
    Input: 'anything else'
    Output: ''
 */
-export function formatNumber(val: string | number | null | undefined): string | number | null | undefined {
+export function formatNumber(
+  val: string | number | null | undefined
+): string | number | null | undefined {
   return isNumeric(val) ? numberFormatter.format(Number(val)) : val
 }
 
@@ -47,6 +50,8 @@ Applies US currency formatting to a number
    Input: anything else
    Output: original value
 */
-export function formatUSD(val: string | number | null | undefined): string | number | null | undefined {
+export function formatUSD(
+  val: string | number | null | undefined
+): string | number | null | undefined {
   return isNumeric(val) ? currencyFormatter.format(Number(val)) : val
 }
