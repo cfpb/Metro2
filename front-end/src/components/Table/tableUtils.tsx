@@ -7,7 +7,7 @@ import suppressKeyboardEvent from './suppressKeyboardEvents'
 
 export const columnTypes = {
   wrappableText: {
-    wrapText: true,
+    wrapText: false,
     autoHeight: true,
     cellStyle: { wordBreak: 'normal' },
     cellDataType: 'text'
@@ -36,9 +36,9 @@ export const columnTypes = {
 
 export const columnDefaults = {
   sortable: true,
-  wrapHeaderText: true,
+  wrapHeaderText: false,
   autoHeaderHeight: true,
-  minWidth: 150,
+  initialWidth: 150,
   suppressKeyboardEvent,
   unSortIcon: true
 }
@@ -48,8 +48,15 @@ export const gridOptionDefaults = {
   ensureDomOrder: true,
   skipHeaderOnAutoSize: true,
   suppressColumnVirtualisation: true,
-  suppressRowVirtualisation: true,
+  // suppressRowVirtualisation: true,
   showNoRowsOverlay: true,
   alwaysShowHorizontalScroll: true,
-  suppressRowTransform: true
+  suppressRowTransform: true,
+  tooltipShowDelay: 500,
+  suppressDragLeaveHidesColumns: true,
+  maintainColumnOrder: true
+  // icons: {
+  //   // columnGroupOpened: '<span>− Collapse</span>',
+  //   // columnGroupClosed: '<span style="font-size:13px">show all</span>'
+  // }
 }

@@ -1,9 +1,8 @@
 import { Checkbox } from '@cfpb/design-system-react'
 import Accordion from '@src/components/Accordion/Accordion'
 import CheckboxFilterItem from '@src/pages/Evaluator/filters/components/Checkbox/CheckboxFilterItem'
-import { useUIStore } from '@src/store'
+import Count from '@src/pages/Evaluator/filters/components/Checkbox/Count'
 import type { EvaluatorFacets } from '@src/types/EvaluatorFacets'
-import { formatNumber } from '@src/utils/formatNumbers'
 import { useNavigate } from '@tanstack/react-router'
 import type { ReactElement } from 'react'
 
@@ -16,7 +15,6 @@ interface CheckboxGroupProperties {
   validValues: (typeof FILTER_VALUES)[keyof typeof FILTER_VALUES][]
   selectedValues: (typeof FILTER_VALUES)[keyof typeof FILTER_VALUES][]
   counts?: EvaluatorFacets[keyof EvaluatorFacets]
-  filteredCounts?: EvaluatorFacets[keyof EvaluatorFacets]
   showCounts?: boolean
 }
 
@@ -29,25 +27,13 @@ export default function CheckboxFilterGroup({
   validValues,
   // all the currently selected values (that are valid) for this group's parent field
   selectedValues,
-  filteredCounts = {},
   showCounts = false
 }: CheckboxGroupProperties): ReactElement {
   const navigate = useNavigate()
 
-  // We store the currently open filters so we can
-  // open them again when the filter counts update
-  const { openEvaluatorFilters, toggleOpenEvaluatorFilter } = useUIStore()
-
   const allSelected = validValues.every(item => selectedValues.includes(item))
 
   const someSelected = validValues.some(item => selectedValues.includes(item))
-
-  const filteredValidValues = validValues.filter(val => val in filteredCounts)
-
-  let groupCount = 0
-  for (const val of filteredValidValues) {
-    groupCount += filteredCounts[val] ?? 0
-  }
 
   const onChange = (event: React.ChangeEvent<HTMLInputElement>): void => {
     const { checked } = event.currentTarget
@@ -80,31 +66,21 @@ export default function CheckboxFilterGroup({
           className='nested nested--level-2'
           hasBackground={false}
           openOnLoad={
-            allSelected || someSelected || openEvaluatorFilters.includes(accordionId)
+            allSelected || someSelected //|| openEvaluatorFilters.includes(accordionId)
           }
           id={accordionId}
-          onClick={toggleOpenEvaluatorFilter}
+          // onClick={toggleOpenEvaluatorFilter}
           header={
-            <Checkbox
-              id={`${field}_${groupName.replaceAll(' ', '_')}`}
-              label={
-                <>
-                  {showCounts ? (
-                    <div className='label-with-count'>
-                      <span>{groupName}</span>
-                      <span className='count'>
-                        {groupCount > 0 ? formatNumber(groupCount) : ''}
-                      </span>
-                    </div>
-                  ) : (
-                    <span>{groupName}</span>
-                  )}
-                </>
-              }
-              checked={allSelected}
-              isIndeterminate={!allSelected && someSelected}
-              onChange={onChange}
-            />
+            <div className='label-with-count'>
+              <Checkbox
+                id={`${field}_${groupName.replaceAll(' ', '_')}`}
+                label={groupName}
+                checked={allSelected}
+                isIndeterminate={!allSelected && someSelected}
+                onChange={onChange}
+              />
+              <Count field={field} value={validValues} />
+            </div>
           }>
           <>
             {groupItems.map(item => (
@@ -113,11 +89,6 @@ export default function CheckboxFilterGroup({
                 key={`${field}_${item}`}
                 field={field}
                 count={counts[item as keyof EvaluatorFacets[keyof EvaluatorFacets]]}
-                filteredCount={
-                  filteredCounts[
-                    item as keyof EvaluatorFacets[keyof EvaluatorFacets]
-                  ]
-                }
                 selected={selectedValues}
                 showCounts={showCounts}
               />

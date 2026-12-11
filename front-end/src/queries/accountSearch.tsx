@@ -6,7 +6,7 @@ import { queryOptions, useQuery } from '@tanstack/react-query'
 
 export const fetchAccounts = async (
   eventId: string,
-  accountIds?: string[] | null
+  accountIds?: string | string[] | null
 ): Promise<AccountSummary[] | []> => {
   const searchParam = stringifySearchParams({ cons_acct_num: accountIds })
   const url = `/api/events/${eventId}/account/${searchParam}`

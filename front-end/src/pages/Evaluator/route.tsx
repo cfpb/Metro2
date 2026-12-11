@@ -42,8 +42,11 @@ const evaluatorRoute = createRoute({
       evaluatorMetadata: await evaluatorMetadata
     }
   },
-  onLeave: ({context}) => {
-    context.store.getState().resetOpenEvaluatorFilters()
+  onLeave: ({ context }) => {
+    // clear the list of currently open evaluator filters
+    // TODO: we may want to also clear them if/when you switch over
+    // to the sample tab
+    context.store.getState().resetFilterState()
   }
 })
 

@@ -12,7 +12,7 @@ export const fetchEvaluatorFacets = async (
 ): Promise<EvaluatorFacetData> => {
   const url = `/api/events/${eventId}/evaluator/${evaluatorId}/facets/${searchParameters}`
   try {
-    // await new Promise(r => setTimeout(r, 77_777))
+    // await new Promise(r => setTimeout(r, 5500))
     const response = await fetch(url, { signal })
     if (response.ok) return (await response.json()) as EvaluatorFacetData
     throw new Error(String(response.status))
@@ -24,7 +24,8 @@ export const fetchEvaluatorFacets = async (
 export const evaluatorFacetsQueryOptions = (
   eventId: string,
   evaluatorId: string,
-  query: EvaluatorSearch | Record<PropertyKey, never> = {}
+  query: EvaluatorSearch | Record<PropertyKey, never> = {},
+  additionalParams: object = {}
 ) => {
   // get a list of filters in the querystring that affect facet counts
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -43,18 +44,26 @@ export const evaluatorFacetsQueryOptions = (
     queryKey: key,
     queryFn: async ({ signal }) =>
       fetchEvaluatorFacets(eventId, evaluatorId, searchParameters, signal),
-    staleTime: 60 * 1000,
+    staleTime: Infinity,
+    gcTime: Infinity,
     placeholderData: keepPreviousData,
-    retry: 1
+    retry: 1,
+    ...additionalParams
   })
 }
 
 export const useEvaluatorFacets = (
   eventId: number | string,
   evaluatorId: number | string,
-  query?: EvaluatorSearch
+  query?: EvaluatorSearch,
+  additionalParams?: object
 ) => {
   return useQuery<EvaluatorFacetData, Error, EvaluatorFacetData, string[]>(
-    evaluatorFacetsQueryOptions(String(eventId), String(evaluatorId), query)
+    evaluatorFacetsQueryOptions(
+      String(eventId),
+      String(evaluatorId),
+      query,
+      additionalParams
+    )
   )
 }

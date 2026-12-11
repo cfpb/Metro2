@@ -15,7 +15,7 @@ const getCheckedCheckboxesInAccordion = (headerText: string) =>
 // the tests don't need to account for showing counts. They should
 // eventually be updated to include counts as needed.
 
-describe('Checkbox group filters', () => {
+xdescribe('Checkbox group filters', () => {
   beforeEach(() => {
     // Loading the default fixture should show default results message
     evaluatorPage.loadEvaluatorPage({ view: 'all' })

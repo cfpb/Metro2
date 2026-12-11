@@ -1,10 +1,11 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import {
   generateColumnStateFromSortArray,
   generateSortArrayFromColumnState
 } from '@src/utils/sortState'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 
-import type { ColDef, SortChangedEvent } from 'ag-grid-community'
+import type { ColDef, ColumnMovedEvent, SortChangedEvent } from 'ag-grid-community'
 import { AllCommunityModule, ModuleRegistry, themeAlpine } from 'ag-grid-community'
 import { AgGridReact } from 'ag-grid-react'
 import type { ComponentType, ReactElement } from 'react'
@@ -66,7 +67,7 @@ export default function Table<T extends object>({
   isLoadingError,
   defaultSort,
   isSortedOnServer = false,
-  sizeColumnsToFit = false,
+  // sizeColumnsToFit = false,
   showNoResultsMessage = false,
   columnProps = {}
 }: TableProperties<T>): ReactElement {
@@ -90,6 +91,54 @@ export default function Table<T extends object>({
     }, 0)
   }
 
+  const onColumnMoved = (event: ColumnMovedEvent): void => {
+    if (!event.finished || !event.column) return
+    const column = event.column
+    const parentGroup = column.getParent()
+    const parentGroupId = parentGroup?.getGroupId()
+    if (!parentGroup) return
+    const prevCol = event.api.getDisplayedColBefore(column)
+    const nextCol = event.api.getDisplayedColAfter(column)
+    const sameGroupAsPrev =
+      prevCol?.getParent()?.getGroupId() === parentGroupId &&
+      !prevCol?.getColDef().context?.outside
+    const sameGroupAsNext =
+      nextCol?.getParent()?.getGroupId() === parentGroupId &&
+      !nextCol?.getColDef().context?.outside
+    const outside = !sameGroupAsNext && !sameGroupAsPrev
+    const colId = column.getColId()
+    const currentDefs = event.api.getColumnDefs()
+    if (!currentDefs) return
+    const updatedDefs = currentDefs.map(group => {
+      if (group?.groupId === parentGroupId && group?.children) {
+        let hasShowOnCloseField = false
+        const updatedChildren = group.children.map(colDef => {
+          const props = { ...colDef }
+          // This is the moved column. update outside state
+          if (props.colId === colId) {
+            props.context = { outside: outside }
+          }
+          // If it's outside, set columnGroupShow to null and return props
+          if (props?.context?.outside) {
+            props.columnGroupShow = null
+            return props
+          }
+          // If there's no show on close field make this the show on close field and update showONClose var
+          if (!hasShowOnCloseField) {
+            props.columnGroupShow = null
+            hasShowOnCloseField = true
+            return props
+          }
+          props.columnGroupShow = 'open'
+          return props
+        })
+        return { ...group, children: updatedChildren }
+      }
+      return group
+    })
+    event.api.setGridOption('columnDefs', updatedDefs)
+  }
+
   const defaultColDef = {
     resizable: resizableColumns,
     ...columnDefaults,
@@ -110,7 +159,6 @@ export default function Table<T extends object>({
     if (defaultSort) {
       updateTableSortState()
     }
-    if (sizeColumnsToFit) gridReference.current?.api.sizeColumnsToFit()
   }
 
   /* onSortChanged
@@ -161,12 +209,13 @@ export default function Table<T extends object>({
         ref={gridReference}
         rowData={rows}
         onSortChanged={onSortChanged}
+        onColumnMoved={onColumnMoved}
         onRowDataUpdated={onDataChanged}
         onFirstDataRendered={onFirstDataRendered}
         columnDefs={columnDefinitions}
         defaultColDef={defaultColDef}
         domLayout={tableHeight === 'fixed' ? 'normal' : 'autoHeight'}
-        autoSizeStrategy={resizableColumns ? { type: 'fitCellContents' } : undefined}
+        // autoSizeStrategy={resizableColumns ? { type: 'fitCellContents' } : undefined}
         columnTypes={columnTypes}
         noRowsOverlayComponent={NoResultsMessage}
         noRowsOverlayComponentParams={{ isError: isLoadingError }}

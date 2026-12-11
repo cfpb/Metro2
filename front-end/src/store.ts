@@ -1,21 +1,35 @@
 import { create } from 'zustand'
 
 export interface UIState {
-  openEvaluatorFilters: (string | number)[]
-  toggleOpenEvaluatorFilter: (id: string | number, open: boolean) => void
-  resetOpenEvaluatorFilters: () => void
+  initialDynamicFilterState: boolean
+  setInitialDynamicFilterState: () => void
+  showDynamicFilterCounts: boolean
+  setShowDynamicFilterCounts: (showCounts: boolean) => void
+  showFilters: boolean
+  setShowFilters: (showFilters: boolean) => void
+  resetFilterState: () => void
 }
 
 export const useUIStore = create<UIState>()(set => ({
-  openEvaluatorFilters: [],
-  toggleOpenEvaluatorFilter: (id: string | number, open: boolean) =>
-    set(state => ({
-      openEvaluatorFilters: open
-        ? [...state.openEvaluatorFilters, id]
-        : state.openEvaluatorFilters.filter(item => item !== id)
-    })),
-  resetOpenEvaluatorFilters: () =>
+  initialDynamicFilterState: false,
+  showDynamicFilterCounts: true,
+  showFilters: true,
+  setShowFilters: (showFilters: boolean) =>
     set(() => ({
-      openEvaluatorFilters: []
+      showFilters: showFilters
+    })),
+  setShowDynamicFilterCounts: (showCounts: boolean) =>
+    set(() => ({
+      showDynamicFilterCounts: showCounts
+    })),
+  setInitialDynamicFilterState: () =>
+    set(() => ({
+      initialDynamicFilterState: true
+    })),
+  resetFilterState: () =>
+    set(() => ({
+      showDynamicFilterCounts: true,
+      initialDynamicFilterState: false,
+      showFilters: true
     }))
 }))

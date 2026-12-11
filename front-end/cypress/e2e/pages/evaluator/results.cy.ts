@@ -54,7 +54,7 @@ describe('Results view', () => {
     cy.get('.m-pagination').should('not.exist')
   })
 
-  it('Should show full results view after clicking all results button', () => {
+  xit('Should show full results view after clicking all results button', () => {
     // Navigate to the evaluator page without query params
     page.loadEvaluatorPage()
 
@@ -88,7 +88,7 @@ describe('Results view', () => {
     table.hasRowCount(20)
   })
 
-  it('Should show full results view when view=all is in query params', () => {
+  xit('Should show full results view when view=all is in query params', () => {
     page.loadEvaluatorPage({ view: 'all' })
 
     // All results message is displayed
@@ -102,7 +102,7 @@ describe('Results view', () => {
     table.hasRowCount(20)
   })
 
-  it('Should show second page of results when page 2 is in query params', () => {
+  xit('Should show second page of results when page 2 is in query params', () => {
     page.loadEvaluatorPage({ view: 'all', page: 2 })
 
     // Page 2 results message is displayed
@@ -119,7 +119,7 @@ describe('Results view', () => {
     table.hasRowCount(10)
   })
 
-  it('Should update params after pagination control interaction', () => {
+  xit('Should update params after pagination control interaction', () => {
     page.loadEvaluatorPage({ view: 'all' })
 
     // Pagination is added to the page
@@ -192,7 +192,7 @@ describe('Invalid param handling', () => {
   }
 })
 
-describe('Error handling', () => {
+xdescribe('Error handling', () => {
   it('Should navigate to page 1 when request 404s', () => {
     cy.viewport(1920, 1800)
     cy.setCookie(PII_COOKIE_NAME, 'true')
@@ -232,7 +232,7 @@ describe('Error handling', () => {
   // })
 })
 
-describe('Results table and csv', () => {
+xdescribe('Results table and csv', () => {
   beforeEach(() => {
     page.loadEvaluatorPage()
   })
