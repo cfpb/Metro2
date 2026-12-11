@@ -21,10 +21,8 @@ export default function EvaluatorResultsTable({
   isLoading,
   isLoadingError
 }: EvaluatorTableData): ReactElement {
-  console.log('hi')
   const eventId = String(eventData.id)
   const colDefs = useMemo(() => {
-    console.log('coldefs')
     return getEvaluatorColDefs(fieldsUsed, eventId)
   }, [fieldsUsed, eventId])
   return (

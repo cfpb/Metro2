@@ -59,8 +59,8 @@ const groups = new Map([
   [
     'Previous values',
     [
-      'previous_values__acct_stat',
       'previous_values__activity_date',
+      'previous_values__acct_stat',
       'previous_values__dofd',
       'previous_values__date_closed',
       'previous_values__current_bal',
@@ -82,8 +82,13 @@ const groups = new Map([
 ])
 
 const getEvaluatorColDefs = (fieldsUsed: string[], eventId: string): ColDef[] => {
-  console.log('get col defs')
   const defaults = new Set(['cons_acct_num', 'activity_date'])
+  const openByDefault = new Set([
+    'Special conditions',
+    'Amounts',
+    'Dates',
+    'Present state'
+  ])
 
   const defs = [
     {
@@ -99,25 +104,30 @@ const getEvaluatorColDefs = (fieldsUsed: string[], eventId: string): ColDef[] =>
           className='a-link'>
           {value}
         </Link>
-      )
+      ),
+      suppressSpanHeaderHeight: true
     },
     {
       field: 'activity_date',
       headerName: 'Activity date',
-      ...COL_DEF_CONSTANTS.activity_date
+      ...COL_DEF_CONSTANTS.activity_date,
+      suppressSpanHeaderHeight: true
     }
   ]
 
   defs.push({
     headerName: 'Fields used by the evaluator',
     headerStyle: { backgroundColor: 'lavender' },
-    children: fieldsUsed.map(field => ({
+    children: fieldsUsed.map((field, i) => ({
       field,
       headerName: getHeaderName(field),
       headerStyle: { backgroundColor: 'lavender' },
-      ...COL_DEF_CONSTANTS[field]
+      ...COL_DEF_CONSTANTS[field],
+      columnGroupShow: i == 0 ? '' : 'open'
     })),
-    suppressStickyLabel: true
+    suppressStickyLabel: true,
+    openByDefault: true,
+    groupId: 'fields_used'
   })
 
   const groupArray = [...groups]
@@ -125,17 +135,25 @@ const getEvaluatorColDefs = (fieldsUsed: string[], eventId: string): ColDef[] =>
     const items = value.filter(
       item => !fieldsUsed.includes(item) && !defaults.has(item)
     )
-    const itemDefs = items.map(field => ({
+    const itemDefs = items.map((field, i) => ({
       field,
       headerName: getHeaderName(field),
-      ...COL_DEF_CONSTANTS[field]
+      ...COL_DEF_CONSTANTS[field],
+      columnGroupShow:
+        key === 'Previous values'
+          ? field === 'previous_values__acct_stat'
+            ? ''
+            : 'open'
+          : i == 0
+            ? ''
+            : 'open'
     }))
-    console.log(key, items)
     defs.push({
       headerName: key,
       children: itemDefs,
       suppressStickyLabel: true,
-      openByDefault: key === 'Special conditions'
+      openByDefault: openByDefault.has(key),
+      groupId: key.replaceAll(' ', '_').toLowerCase()
     })
   }
 
