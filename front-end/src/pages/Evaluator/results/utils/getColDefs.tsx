@@ -117,11 +117,11 @@ const getEvaluatorColDefs = (fieldsUsed: string[], eventId: string): ColDef[] =>
 
   defs.push({
     headerName: 'Fields used by the evaluator',
-    headerStyle: { backgroundColor: 'lavender' },
+    headerStyle: { backgroundColor: '#fff6ec' },
     children: fieldsUsed.map((field, i) => ({
       field,
       headerName: getHeaderName(field),
-      headerStyle: { backgroundColor: 'lavender' },
+      headerStyle: { backgroundColor: '#fff6ec' },
       ...COL_DEF_CONSTANTS[field],
       columnGroupShow: i == 0 ? '' : 'open'
     })),

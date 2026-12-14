@@ -7,8 +7,11 @@ import type { ReactElement } from 'react'
 const getColumnDefinitions = (eventId: string): ColDef<EvaluatorMetadata>[] => [
   {
     field: 'id',
+    wrapText: false,
+    autoHeight: true,
+    cellStyle: { wordBreak: 'normal' },
+    cellDataType: 'text',
     headerName: 'Evaluator',
-    type: 'wrappableText',
     valueFormatter: ({ value }: ValueFormatterParams): string =>
       typeof value === 'string' ? value.toUpperCase() : '',
     cellRenderer: ({

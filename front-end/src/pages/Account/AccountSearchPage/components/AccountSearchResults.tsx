@@ -131,6 +131,8 @@ export default function AccountSearchResults({
               height='full'
               isLoading={isFetching}
               resizableColumns={false}
+              sizeColumnsToFit
+              columnProps={{wrapHeaderText: true, minWidth: 150, initialWidth: null}}
             />
           </div>
         </div>

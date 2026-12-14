@@ -23,7 +23,6 @@ export default function FilterSidebar({
   return (
     <aside
       className={`results__sidebar sidebar ${showFilters ? '' : 'results__sidebar--closed'}`}>
-      <div className='sidebar-container'>
         <fieldset
           className='o-form__fieldset filter-sidebar'
           data-testid='evaluator-filter-container'>
@@ -42,7 +41,8 @@ export default function FilterSidebar({
                 </span>
               </button>
             </section>
-            <section className='filter-content'>
+            {showFilters &&
+            <section className='filter-content' >
               <h2>Filter results</h2>
               <section className='filter-toggle-section'>
                 <FilterToggle eventId={eventId} evaluatorId={evaluatorId} />
@@ -72,9 +72,9 @@ export default function FilterSidebar({
                 ))}
               </div>
             </section>
+            }
           </div>
         </fieldset>
-      </div>
     </aside>
   )
 }

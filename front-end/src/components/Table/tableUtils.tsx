@@ -7,7 +7,7 @@ import suppressKeyboardEvent from './suppressKeyboardEvents'
 
 export const columnTypes = {
   wrappableText: {
-    wrapText: false,
+    wrapText: true,
     autoHeight: true,
     cellStyle: { wordBreak: 'normal' },
     cellDataType: 'text'
@@ -40,7 +40,8 @@ export const columnDefaults = {
   autoHeaderHeight: true,
   initialWidth: 150,
   suppressKeyboardEvent,
-  unSortIcon: true
+  unSortIcon: true, 
+  // suppressHeaderKeyboardEvent:true
 }
 
 export const gridOptionDefaults = {
