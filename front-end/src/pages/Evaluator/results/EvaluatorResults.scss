@@ -29,17 +29,24 @@
     padding-left: 1.5em;
   }
 
+  // Make page number input wider to accommodate
+  // large result sets
+  .m-pagination__current-page {
+    width: 4rem;
+  }
+
   .results {
     display: flex;
     width: 100%;
     overflow-x: hidden;
+    background-color: var(--gray-5);
 
     .results__sidebar {
       position: relative;
       background-color: var(--gray-5);
-      padding: 0.75em 1em 1em 1.5em;
+      padding: 0.25em 1em 1em 1.5em;
       overflow: hidden;
-      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
       // flex-shrink: 0;
       // width: 0;
@@ -85,6 +92,7 @@
         }
 
         width: 49px;
+        height: 49px;
 
         // width: 44px;
 

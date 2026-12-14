@@ -93,6 +93,7 @@ export default function Table<T extends object>({
 
   const onColumnMoved = (event: ColumnMovedEvent): void => {
     if (!event.finished || !event.column) return
+ 
     const column = event.column
     const parentGroup = column.getParent()
     const parentGroupId = parentGroup?.getGroupId()

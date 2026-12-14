@@ -4,10 +4,11 @@
 
 .toggle-wrapper {
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  align-items: end;
   cursor: pointer;
   user-select: none;
+  justify-content: space-between;
+  margin-bottom: 5px;
 }
 
 .toggle-input-container {
@@ -67,5 +68,6 @@
 }
 
 .toggle-label {
-  font-weight: 600;
+  // font-weight: 600;
+  margin-bottom: 0 !important;
 }

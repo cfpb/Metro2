@@ -54,7 +54,8 @@ export const gridOptionDefaults = {
   suppressRowTransform: true,
   tooltipShowDelay: 500,
   suppressDragLeaveHidesColumns: true,
-  maintainColumnOrder: true
+  suppressMoveWhenColumnDragging: true,
+   maintainColumnOrder: true
   // icons: {
   //   // columnGroupOpened: '<span>− Collapse</span>',
   //   // columnGroupClosed: '<span style="font-size:13px">show all</span>'

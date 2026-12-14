@@ -23,7 +23,7 @@ export function Toggle({
 
   return (
     <label className='toggle-wrapper' htmlFor={id}>
-      {label && <span className='toggle-label'>{label}</span>}
+      {label && <span className='toggle-label h4'>{label}</span>}
       <span className='toggle-input-container'>
         <input
           id={id}

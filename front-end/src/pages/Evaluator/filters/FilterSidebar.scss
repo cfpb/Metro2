@@ -18,6 +18,17 @@
 }
 
 .filter-sidebar {
+  h2:not(.h3) {
+    padding-top: 8px;
+  }
+  .filter-toggle-section {
+    margin-top: 1.25em;
+    margin-bottom: 1em;
+    padding-top: 1em;
+    border-top: 1px solid var(--gray-40);
+    border-bottom: 1px solid var(--gray-40);
+  }
+
   .o-expandable.nested {
     .a-label--heading {
       position: relative;
@@ -131,7 +142,6 @@
   }
 }
 
-.refine-panel__toggle,
 .filter-panel-toggle {
   margin-top: 0;
   display: flex;

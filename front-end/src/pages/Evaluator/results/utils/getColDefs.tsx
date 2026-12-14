@@ -13,11 +13,11 @@ const groups = new Map([
     [
       'current_bal',
       'amt_past_due',
-      'credit_limit',
-      'hcola',
       'smpa',
       'actual_pmt_amt',
-      'orig_chg_off_amt'
+      'orig_chg_off_amt',
+      'credit_limit',
+      'hcola'
     ]
   ],
   [

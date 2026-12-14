@@ -1,4 +1,5 @@
 import { Icon } from '@cfpb/design-system-react'
+import FilterToggle from '@src/pages/Evaluator/filters/components/FilterToggle'
 import { useUIStore } from '@src/store'
 import type { ReactElement } from 'react'
 import AccountDetailFilters from './components/AccountDetailFilters'
@@ -10,11 +11,9 @@ import './FilterSidebar.scss'
 interface FilterSidebarData {
   evaluatorId: string
   eventId: string | number
-  hitsCount: number
 }
 
 export default function FilterSidebar({
-  hitsCount,
   eventId,
   evaluatorId
 }: FilterSidebarData): ReactElement {
@@ -43,14 +42,13 @@ export default function FilterSidebar({
                 </span>
               </button>
             </section>
-            {/* {!!showFilters && ( */}
             <section className='filter-content'>
+              <h2>Filter results</h2>
+              <section className='filter-toggle-section'>
+                <FilterToggle eventId={eventId} evaluatorId={evaluatorId} />
+              </section>
               <h2 className='h3'>Account details</h2>
-              <AccountDetailFilters
-                eventId={eventId}
-                evaluatorId={evaluatorId}
-                hitsCount={hitsCount}
-              />
+              <AccountDetailFilters eventId={eventId} evaluatorId={evaluatorId} />
               <div className='block block--sub'>
                 <h2 className='h3'>Dates</h2>
                 <EvaluatorBooleanFilter
@@ -74,7 +72,6 @@ export default function FilterSidebar({
                 ))}
               </div>
             </section>
-            {/* )} */}
           </div>
         </fieldset>
       </div>

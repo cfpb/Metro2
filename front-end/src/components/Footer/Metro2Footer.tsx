@@ -26,7 +26,9 @@ export function Metro2Footer({
         Array.isArray(links) && links.length > 0
           ? links.map(link => {
               const { label, ...others } = link
-              return <DSRLink key={label} label={label} {...others} />
+              return (
+                <DSRLink key={label} label={label} target='_blank' {...others} />
+              )
             })
           : undefined
       }
