@@ -109,6 +109,8 @@ export default function Table<T extends object>({
     const outside = !sameGroupAsNext && !sameGroupAsPrev
     const colId = column.getColId()
     const currentDefs = event.api.getColumnDefs()
+    // console.log('moved', currentDefs)
+
     if (!currentDefs) return
     const updatedDefs = currentDefs.map(group => {
       if (group?.groupId === parentGroupId && group?.children) {
@@ -137,6 +139,8 @@ export default function Table<T extends object>({
       }
       return group
     })
+
+    // console.log(updatedDefs)
     event.api.setGridOption('columnDefs', updatedDefs)
   }
 

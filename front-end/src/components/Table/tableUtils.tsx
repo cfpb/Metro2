@@ -54,9 +54,9 @@ export const gridOptionDefaults = {
   alwaysShowHorizontalScroll: true,
   suppressRowTransform: true,
   tooltipShowDelay: 500,
-  suppressDragLeaveHidesColumns: true,
-  suppressMoveWhenColumnDragging: true,
-  maintainColumnOrder: true
+   suppressDragLeaveHidesColumns: true,
+  //suppressMoveWhenColumnDragging: true,
+  //maintainColumnOrder: true
   // icons: {
   //   // columnGroupOpened: '<span>− Collapse</span>',
   //   // columnGroupClosed: '<span style="font-size:13px">show all</span>'
