@@ -85,7 +85,7 @@ export default function EvaluatorResults({
       <div className='row row--action u-mb0'>
         <EvaluatorResultsTabbedNavigation />
         <Link to='/guide/table' target='_blank'>
-          See advanced table features
+          See tips for using advanced table features
         </Link>
       </div>
       <div className='evaluator-hits-row'>

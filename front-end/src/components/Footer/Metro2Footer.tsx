@@ -7,11 +7,11 @@ import DOMPurify from 'dompurify'
 import type { ReactElement } from 'react'
 import { HTMLProps } from 'react'
 
-type footerLinkType = Omit<LinkProperties, 'preload'>
+type footerLink = Omit<LinkProperties, 'preload'>
 
 interface FooterProps extends HTMLProps<HTMLElement> {
   content?: string
-  links?: footerLinkType[] | null
+  links?: footerLink[] | null
   showTagline?: boolean
 }
 
@@ -48,14 +48,16 @@ export function Metro2Footer({
 const footerContent = DOMPurify.sanitize(
   import.meta.env.VITE_FOOTER_CONTENT as string
 )
-const isShowFooterTagline =
+
+const showFooterTagline =
   (import.meta.env.VITE_SHOW_FOOTER_TAGLINE as string) === 'true' ? true : false
 
 const footerLinkContent = import.meta.env.VITE_FOOTER_LINKS as string
 
-let footerLinks = [] as footerLinkType[]
+let footerLinks = [] as footerLink[]
+
 try {
-  footerLinks = JSON.parse(footerLinkContent) as footerLinkType[]
+  footerLinks = JSON.parse(footerLinkContent) as footerLink[]
 } catch (error) {
   // eslint-disable-next-line no-console
   console.log(error)
@@ -65,6 +67,6 @@ export const M2Footer = (
   <Metro2Footer
     content={footerContent}
     links={footerLinks}
-    showTagline={isShowFooterTagline}
+    showTagline={showFooterTagline}
   />
 )
