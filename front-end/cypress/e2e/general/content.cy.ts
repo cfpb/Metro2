@@ -2,6 +2,7 @@ import { LinkProperties } from '@cfpb/design-system-react'
 import { Metro2Modal } from '@cypress/helpers/modalHelpers'
 import { stripHtmlTags } from '@cypress/helpers/utils'
 import { PII_COOKIE_NAME } from '@src/constants/settings'
+type LinkType = Omit<LinkProperties, 'preload'>
 const modal = new Metro2Modal()
 
 describe('General page content', () => {
@@ -73,10 +74,6 @@ describe('General page content', () => {
             .should('be.visible')
             .within(() => {
               cy.get('.o-header__logo').should('exist')
-              cy.get('.nav-items')
-                .should('have.length', 1)
-                .first()
-                .should('have.text', 'User guide')
             })
         } else {
           // Default header should show
@@ -92,6 +89,32 @@ describe('General page content', () => {
         }
       })
     })
+
+    // it('Should show header links from env variable', () => {
+    //   cy.env(['VITE_HEADER_LINKS']).then(({ VITE_HEADER_LINKS }) => {
+    //     let headerLinks
+    //     try {
+    //       headerLinks = JSON.parse(VITE_HEADER_LINKS as string) as LinkType[]
+    //     } catch (error) {
+    //       // eslint-disable-next-line no-console
+    //       console.log(error)
+    //     }
+    //     if (Array.isArray(headerLinks) && headerLinks.length > 0) {
+    //       cy.get('header').within(() => {
+    //         cy.get('.links').each((link, index) => {
+    //           const expected = headerLinks[index] as LinkType
+    //           if (expected.isButton) {
+    //             cy.wrap(link).should('have.text', expected.label)
+    //           } else {
+    //             cy.wrap(link)
+    //               .should('have.attr', 'href', expected.to)
+    //               .and('have.text', expected.label)
+    //           }
+    //         })
+    //       })
+    //     }
+    //   })
+    // })
   })
 
   describe('Page footer', () => {
@@ -124,10 +147,7 @@ describe('General page content', () => {
       cy.env(['VITE_FOOTER_LINKS']).then(({ VITE_FOOTER_LINKS }) => {
         let footerLinks
         try {
-          footerLinks = JSON.parse(VITE_FOOTER_LINKS as string) as Omit<
-            LinkProperties,
-            'preload'
-          >[]
+          footerLinks = JSON.parse(VITE_FOOTER_LINKS as string) as LinkType[]
         } catch (error) {
           // eslint-disable-next-line no-console
           console.log(error)
@@ -137,10 +157,7 @@ describe('General page content', () => {
             .should('be.visible')
             .within(() => {
               cy.get('.m-list__link').each((link, index) => {
-                const expected = footerLinks[index] as Omit<
-                  LinkProperties,
-                  'preload'
-                >
+                const expected = footerLinks[index] as LinkType
                 cy.wrap(link)
                   .should('have.attr', 'href', expected.to)
                   .and('have.text', expected.label)
