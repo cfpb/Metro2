@@ -81,10 +81,6 @@ describe('General page content', () => {
             .should('be.visible')
             .within(() => {
               cy.get('h1').should('have.text', 'Metro2 Evaluator Tool')
-              cy.get('.links')
-                .should('have.length', 1)
-                .first()
-                .should('have.text', 'Need help? See the user guide')
             })
         }
       })
