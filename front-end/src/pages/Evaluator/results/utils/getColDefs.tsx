@@ -90,6 +90,12 @@ const getEvaluatorColDefs = (fieldsUsed: string[], eventId: string): ColDef[] =>
     'Present state'
   ])
 
+
+  // Make sure php1 follows php if php is in fields used
+  if (fieldsUsed.includes('php') && !fieldsUsed.includes('php1')) {
+    fieldsUsed.splice(fieldsUsed.indexOf('php'), 0, 'php1')
+  }
+
   const defs = [
     {
       field: 'cons_acct_num',
