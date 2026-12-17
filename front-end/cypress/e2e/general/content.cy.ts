@@ -86,31 +86,38 @@ describe('General page content', () => {
       })
     })
 
-    // it('Should show header links from env variable', () => {
-    //   cy.env(['VITE_HEADER_LINKS']).then(({ VITE_HEADER_LINKS }) => {
-    //     let headerLinks
-    //     try {
-    //       headerLinks = JSON.parse(VITE_HEADER_LINKS as string) as LinkType[]
-    //     } catch (error) {
-    //       // eslint-disable-next-line no-console
-    //       console.log(error)
-    //     }
-    //     if (Array.isArray(headerLinks) && headerLinks.length > 0) {
-    //       cy.get('header').within(() => {
-    //         cy.get('.links').each((link, index) => {
-    //           const expected = headerLinks[index] as LinkType
-    //           if (expected.isButton) {
-    //             cy.wrap(link).should('have.text', expected.label)
-    //           } else {
-    //             cy.wrap(link)
-    //               .should('have.attr', 'href', expected.to)
-    //               .and('have.text', expected.label)
-    //           }
-    //         })
-    //       })
-    //     }
-    //   })
-    // })
+    it('Should show header links from env variable', () => {
+      cy.viewport(1920, 1080)
+      cy.setCookie(PII_COOKIE_NAME, 'true')
+      cy.intercept('GET', '/api/users/', { fixture: 'user' }).as('getUser')
+      cy.visit('/')
+      cy.wait('@getUser')
+      cy.env(['VITE_HEADER_LINKS']).then(({ VITE_HEADER_LINKS }) => {
+        let headerLinks
+        try {
+          headerLinks = JSON.parse(VITE_HEADER_LINKS as string) as LinkType[]
+        } catch (error) {
+          // eslint-disable-next-line no-console
+          console.log(error)
+        }
+        if (Array.isArray(headerLinks) && headerLinks.length > 0) {
+          cy.get('header').within(() => {
+            cy.get('.links')
+              .find('a, button')
+              .each((link, index) => {
+                const expected = headerLinks[index] as LinkType
+                if (expected.isButton) {
+                  cy.wrap(link).should('have.text', expected.label)
+                } else {
+                  cy.wrap(link)
+                    .should('have.attr', 'href', expected.to)
+                    .and('have.text', expected.label)
+                }
+              })
+          })
+        }
+      })
+    })
   })
 
   describe('Page footer', () => {
