@@ -41,6 +41,8 @@ export default defineConfig({
         process.env.VITE_FOOTER_CONTENT ?? viteEnv.VITE_FOOTER_CONTENT
       config.env.VITE_FOOTER_LINKS =
         process.env.VITE_FOOTER_LINKS ?? viteEnv.VITE_FOOTER_LINKS
+      config.env.VITE_HEADER_LINKS =
+        process.env.VITE_HEADER_LINKS ?? viteEnv.VITE_HEADER_LINKS
       config.env.VITE_SHOW_FOOTER_TAGLINE =
         process.env.VITE_SHOW_FOOTER_TAGLINE ?? viteEnv.VITE_SHOW_FOOTER_TAGLINE
 

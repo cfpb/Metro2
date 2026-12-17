@@ -4,6 +4,7 @@ import {
   Link as DSRLink,
   Header
 } from '@cfpb/design-system-react'
+import type { LinkProps } from '@tanstack/react-router'
 import DOMPurify from 'dompurify'
 import { ReactElement } from 'react'
 const isShowCFPBHeader =
@@ -13,7 +14,7 @@ interface HeaderProps {
   showCFPBHeader?: boolean
 }
 
-type HeaderLinkType = Omit<LinkProperties, 'preload'>
+type HeaderLinkType = Omit<LinkProperties & LinkProps, 'preload'>
 const headerLinkContent = DOMPurify.sanitize(
   import.meta.env.VITE_HEADER_LINKS as string,
   { ALLOWED_TAGS: [] }
@@ -56,6 +57,7 @@ export function Metro2Header({ showCFPBHeader = false }: HeaderProps): ReactElem
           )
         })
       : undefined
+
   return showCFPBHeader ? (
     <Header href='/' links={links} />
   ) : (
