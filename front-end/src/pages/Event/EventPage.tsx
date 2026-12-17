@@ -64,6 +64,9 @@ export default function EventPage(): ReactElement {
             columnDefinitions={getColumnDefinitions(eventId)}
             height='full'
             resizableColumns={false}
+            // sizeColumnsToFit
+            // autosizeCols={['id']}
+            columnProps={{wrapHeaderText: true, minWidth: 150, initialWidth: null}}
           />
         </div>
       </div>

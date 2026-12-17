@@ -1,4 +1,4 @@
-import { useNavigate } from '@tanstack/react-router'
+import { useNavigate, useSearch } from '@tanstack/react-router'
 import type { ReactElement } from 'react'
 
 import { Checkbox } from '@cfpb/design-system-react'
@@ -7,39 +7,40 @@ import { FILTER_VALUES } from '@src/constants/annotationLookups'
 import fieldGroups from '@src/constants/filterFieldGroups'
 import CheckboxFilterGroup from '@src/pages/Evaluator/filters/components/Checkbox/CheckboxFilterGroup'
 import CheckboxFilterItem from '@src/pages/Evaluator/filters/components/Checkbox/CheckboxFilterItem'
-import { useUIStore } from '@src/store'
 import type { EvaluatorFacets } from '@src/types/EvaluatorFacets'
 import getHeaderName from '@src/utils/getHeaderName'
 
 interface CheckboxFieldFilterProperties {
   // name of the M2 field this filter is for
   field: keyof typeof FILTER_VALUES
-  // all the values for this field that are selected in the querystring
-  selectedFilterValues?: (typeof FILTER_VALUES)[keyof typeof FILTER_VALUES][]
-  // an object that includes counts for initial valid values (values that appear in the unfiltered data)
-  counts?: EvaluatorFacets[keyof EvaluatorFacets]
-  // an object that includes counts for filtered valid values (values that appear in the filtered data)
-  filteredCounts?: EvaluatorFacets[keyof EvaluatorFacets]
-  // whether the field is required
   isRequired?: boolean
   showCounts?: boolean
+  initialCounts?: EvaluatorFacets[keyof EvaluatorFacets]
 }
 
 const CheckboxFilterSection = function CheckboxFilterParent({
   field,
-  selectedFilterValues = [],
-  counts = {},
-  filteredCounts = {},
   isRequired = false,
-  showCounts = false
+  showCounts = false,
+  initialCounts = {}
 }: CheckboxFieldFilterProperties): ReactElement {
   const navigate = useNavigate()
 
-  const { openEvaluatorFilters, toggleOpenEvaluatorFilter } = useUIStore()
+  // useSearch to get the selected filters for this field
+  const currentFilterValues = useSearch({
+    strict: false,
+    select: search => {
+      const searchField = search[field]
+      return Array.isArray(searchField) ? searchField : []
+    }
+  })
+
+  // we may not need this
+  // const { openEvaluatorFilters, toggleOpenEvaluatorFilter } = useUIStore()
 
   const onChange = (event: React.ChangeEvent<HTMLInputElement>): void => {
     const { checked } = event.currentTarget
-    const vals = checked ? Object.keys(counts) : []
+    const vals = checked ? Object.keys(initialCounts) : []
     void navigate({
       resetScroll: false,
       to: '.',
@@ -67,9 +68,9 @@ const CheckboxFilterSection = function CheckboxFilterParent({
   // Create an id for the field's accordion
   const accordionId = `${field}_filter`
 
-  // If the only initial value for this filter is 'blank',
+  // If we're showing initial counts and the only initial value for this filter is 'blank',
   // return an inactive expandable
-  if (showCounts && Object.keys(counts).every(value => value === 'blank')) {
+  if (showCounts && Object.keys(initialCounts).every(value => value === 'blank')) {
     return (
       <Accordion
         className='nested nested--level-1'
@@ -91,24 +92,17 @@ const CheckboxFilterSection = function CheckboxFilterParent({
   // If we are showing filter counts, this is all the values that appear in the evaluator's results
   // BEFORE filters are applied
   const validValues = showCounts
-    ? (Object.keys(counts) as (typeof FILTER_VALUES)[keyof typeof FILTER_VALUES][])
+    ? (Object.keys(
+        initialCounts
+      ) as (typeof FILTER_VALUES)[keyof typeof FILTER_VALUES][])
     : possibleValues
 
-  // Filter the currently selected values in the query params to make sure they're valid
-  // This way if the URL is edited so that acct_stat=71,73, but only 71 is present in the data,
-  // we won't show 73 as checked
-  const selectedValidValues = selectedFilterValues.filter(value =>
-    validValues.includes(value)
-  )
-
   // The field-level checkbox should be checked if all valid values are selected
-  const allSelected = validValues.every(value =>
-    selectedFilterValues.includes(value)
-  )
+  const allSelected = validValues.every(value => currentFilterValues.includes(value))
 
   // The field-level checkbox should be indeterminate if any valid values are selected
   const someSelected =
-    !allSelected && validValues.some(value => selectedFilterValues.includes(value))
+    !allSelected && validValues.some(value => currentFilterValues.includes(value))
 
   return (
     <Accordion
@@ -116,10 +110,10 @@ const CheckboxFilterSection = function CheckboxFilterParent({
       hasBackground={false}
       key={field}
       openOnLoad={
-        allSelected || someSelected || openEvaluatorFilters?.includes(accordionId)
+        allSelected || someSelected //|| openEvaluatorFilters?.includes(accordionId)
       }
       id={accordionId}
-      onClick={toggleOpenEvaluatorFilter}
+      // onClick={toggleOpenEvaluatorFilter}
       header={
         <Checkbox
           id={field}
@@ -136,14 +130,13 @@ const CheckboxFilterSection = function CheckboxFilterParent({
               <CheckboxFilterItem
                 item={'blank'}
                 count={
-                  counts['blank' as keyof EvaluatorFacets[keyof EvaluatorFacets]]
-                }
-                filteredCount={
-                  filteredCounts[
+                  initialCounts[
                     'blank' as keyof EvaluatorFacets[keyof EvaluatorFacets]
                   ]
                 }
-                selected={selectedValidValues}
+                selected={
+                  currentFilterValues as (typeof FILTER_VALUES)[keyof typeof FILTER_VALUES][]
+                }
                 field={field}
                 padRight={hasGroups}
                 showCounts={showCounts}
@@ -162,12 +155,13 @@ const CheckboxFilterSection = function CheckboxFilterParent({
                   key={groupName}
                   groupName={groupName}
                   groupItems={groupItems}
-                  counts={counts}
-                  filteredCounts={filteredCounts}
+                  counts={initialCounts}
                   // the keys of counts that are in this group
                   validValues={groupValuesInData}
                   // all the currently selected values for this field that are in the valid value list
-                  selectedValues={selectedValidValues}
+                  selectedValues={
+                    currentFilterValues as (typeof FILTER_VALUES)[keyof typeof FILTER_VALUES][]
+                  }
                 />
               )
             })}
@@ -179,10 +173,13 @@ const CheckboxFilterSection = function CheckboxFilterParent({
                 field={field}
                 key={item}
                 item={item}
-                filteredCount={filteredCounts[item]}
-                count={counts[item]}
-                selected={selectedValidValues}
+                // filteredCount={filteredCounts[item]}
+                count={initialCounts[item]}
+                selected={
+                  currentFilterValues as (typeof FILTER_VALUES)[keyof typeof FILTER_VALUES][]
+                }
                 showCounts={showCounts}
+                padRight={true}
               />
             )
           })

@@ -54,7 +54,7 @@ export default function AccountSearchResults({
       )
     },
     { field: 'port_type', headerName: 'Portfolio type' },
-    { field: 'acct_type', headerName: 'Account type' },
+    { field: 'acct_type', headerName: 'Account type' }, //tooltipField: 'acct_type'
     {
       field: 'total_records',
       headerName: 'Number of records',
@@ -131,6 +131,8 @@ export default function AccountSearchResults({
               height='full'
               isLoading={isFetching}
               resizableColumns={false}
+              sizeColumnsToFit
+              columnProps={{wrapHeaderText: true, minWidth: 150, initialWidth: null}}
             />
           </div>
         </div>

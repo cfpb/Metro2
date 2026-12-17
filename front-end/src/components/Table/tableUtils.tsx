@@ -36,11 +36,12 @@ export const columnTypes = {
 
 export const columnDefaults = {
   sortable: true,
-  wrapHeaderText: true,
+  wrapHeaderText: false,
   autoHeaderHeight: true,
-  minWidth: 150,
+  initialWidth: 150,
   suppressKeyboardEvent,
-  unSortIcon: true
+  unSortIcon: true, 
+  // suppressHeaderKeyboardEvent:true
 }
 
 export const gridOptionDefaults = {
@@ -48,8 +49,16 @@ export const gridOptionDefaults = {
   ensureDomOrder: true,
   skipHeaderOnAutoSize: true,
   suppressColumnVirtualisation: true,
-  suppressRowVirtualisation: true,
+  // suppressRowVirtualisation: true,
   showNoRowsOverlay: true,
   alwaysShowHorizontalScroll: true,
-  suppressRowTransform: true
+  suppressRowTransform: true,
+  tooltipShowDelay: 500,
+   suppressDragLeaveHidesColumns: true,
+  //suppressMoveWhenColumnDragging: true,
+  //maintainColumnOrder: true
+  // icons: {
+  //   // columnGroupOpened: '<span>− Collapse</span>',
+  //   // columnGroupClosed: '<span style="font-size:13px">show all</span>'
+  // }
 }
