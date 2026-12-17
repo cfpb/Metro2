@@ -68,5 +68,11 @@
         margin-top: 0.5em;
       }
     }
+
+    // Make page number input wider to accommodate
+    // large result sets
+    .m-pagination__current-page {
+      width: 4.1rem;
+    }
   }
 }
