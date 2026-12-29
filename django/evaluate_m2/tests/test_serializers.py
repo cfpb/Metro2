@@ -219,6 +219,7 @@ class EvaluatorResultSerializerTestCase(TestCase):
         )
         acct_activity_prior = acct_record(data_file, {
             'id': 31,
+            'activity_date': date(2022,4,10),
             'cons_acct_num': 'ABC123',
             'acct_stat': '11',
             'compl_cond_cd': 'XB',
@@ -289,6 +290,7 @@ class EvaluatorResultSerializerTestCase(TestCase):
             'previous_values__l1__change_ind',
             'previous_values__l1__new_acc_num',
             'previous_values__l1__new_id_num',
+            'time_since_previous',
             'activity_date',
             'cons_acct_num',
             'port_type',
@@ -343,3 +345,7 @@ class EvaluatorResultSerializerTestCase(TestCase):
 
         self.assertEqual(json_data['current_bal'], 250)
         self.assertEqual(json_data['previous_values__current_bal'], 215)
+
+        self.assertEqual(json_data['time_since_previous'], 50)
+        self.assertEqual(json_data['activity_date'], '2022-05-30')
+        self.assertEqual(json_data['previous_values__activity_date'], '2022-04-10')
