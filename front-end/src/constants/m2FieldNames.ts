@@ -68,7 +68,8 @@ const M2_FIELD_NAMES = new Map([
   ],
   ['previous_values__l1__change_ind', 'Prior account change indicator (L1)'],
   ['previous_values__l1__new_acc_num', 'Prior new consumer account number (L1)'],
-  ['previous_values__l1__new_id_num', 'Prior new identification number (L1)']
+  ['previous_values__l1__new_id_num', 'Prior new identification number (L1)'],
+  ['time_since_previous', 'Days since prior record']
 ])
 
 export default M2_FIELD_NAMES
