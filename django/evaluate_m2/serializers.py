@@ -253,6 +253,12 @@ class EvaluatorResultSerializer(serializers.ModelSerializer):
     previous_values__l1__change_ind = serializers.CharField(source="prior_change_ind")
     previous_values__l1__new_acc_num = serializers.CharField(source="prior_new_acc_num")
     previous_values__l1__new_id_num = serializers.CharField(source="prior_new_id_num")
+    time_since_previous = serializers.SerializerMethodField()
+
+    def get_time_since_previous(self, obj):
+        if obj.prior_activity_date:
+            date_diff = obj.activity_date - obj.prior_activity_date
+            return date_diff.days
 
     class Meta:
         model = EvaluatorResultMaterializedView
@@ -332,6 +338,7 @@ class EvaluatorResultSerializer(serializers.ModelSerializer):
             'previous_values__l1__change_ind',
             'previous_values__l1__new_acc_num',
             'previous_values__l1__new_id_num',
+            'time_since_previous',
         ]
 
 
